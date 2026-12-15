@@ -55,13 +55,31 @@
   text-align: center;
 }
 
-.animals-grid {
+/* Categoria única por linha (vertical) */
+.animals-category {
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.animals-category__label {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: clamp(8px, 2vw, 16px);
+  display: inline-block;
+}
+
+.animals-category__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(7px, 1.5vw, 14px);
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: clamp(6px, 1.2vw, 12px);
   width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
+}
+
+/* Manter grid de 5 colunas apenas em telas grandes */
+@media (min-width: 1024px) {
+  .animals-category__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .animal-card {
