@@ -133,7 +133,7 @@ export const WORLDS = [
     color: '#ef476f',
     colorDark: '#b5204a',
     light: '#ffe1e9',
-    description: 'Pequenas histórias para brincar',
+    description: 'Seis histórias para brincar',
   },
 ]
 

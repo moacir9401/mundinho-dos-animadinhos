@@ -312,6 +312,13 @@ export const BADGES = [
     test: (progress) => progress.adventuresCompleted.length >= 1,
   },
   {
+    id: 'grande-aventureiro',
+    title: 'Grande aventureiro',
+    description: 'Concluiu todas as aventuras',
+    emoji: '🏕️',
+    test: (progress) => progress.adventuresCompleted.length >= ADVENTURES.length,
+  },
+  {
     id: 'pequeno-leitor',
     title: 'Pequeno leitor',
     description: 'Completou uma brincadeira de leitura',

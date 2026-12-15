@@ -19,6 +19,9 @@ import Adventures from './pages/Adventures/Adventures.jsx'
 import HideAndSeek from './pages/Adventures/HideAndSeek.jsx'
 import FruitParty from './pages/Adventures/FruitParty.jsx'
 import ToyHouse from './pages/Adventures/ToyHouse.jsx'
+import ColorBridge from './pages/Adventures/ColorBridge.jsx'
+import ShapeRocket from './pages/Adventures/ShapeRocket.jsx'
+import PicnicCount from './pages/Adventures/PicnicCount.jsx'
 import Rewards from './pages/Rewards/Rewards.jsx'
 import Parents from './pages/Parents/Parents.jsx'
 
@@ -71,6 +74,9 @@ export default function App() {
             <Route path="/aventuras/esconde-esconde" element={<HideAndSeek />} />
             <Route path="/aventuras/festa-das-frutas" element={<FruitParty />} />
             <Route path="/aventuras/casinha-dos-brinquedos" element={<ToyHouse />} />
+            <Route path="/aventuras/ponte-das-cores" element={<ColorBridge />} />
+            <Route path="/aventuras/foguete-das-formas" element={<ShapeRocket />} />
+            <Route path="/aventuras/piquenique-contado" element={<PicnicCount />} />
             <Route path="/recompensas" element={<Rewards />} />
             <Route path="/pais" element={<Parents />} />
             <Route path="/mundos/*" element={<Navigate to="/mundos" replace />} />

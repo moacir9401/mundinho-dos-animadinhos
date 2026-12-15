@@ -11,8 +11,9 @@ import PromptBubble from '../../components/common/PromptBubble.jsx'
 import CharacterAvatar from '../../components/characters/CharacterAvatar.jsx'
 import './Adventures.css'
 
-const INTRO =
-  'Aventuras dos Animadinhos! Escolha uma história: esconde-esconde, festa das frutas ou a casinha dos brinquedos.'
+const INTRO = `Aventuras dos Animadinhos! Escolha uma história para viver: ${ADVENTURES.map(
+  (adventure) => adventure.title.toLowerCase(),
+).join(', ')}.`
 
 export default function Adventures() {
   const navigate = useNavigate()
@@ -58,7 +59,7 @@ export default function Adventures() {
                 <Map size={16} strokeWidth={2.6} aria-hidden="true" />
                 Histórias para brincar
               </span>
-              <strong>Três aventuras esperando pelo Samuel</strong>
+              <strong>{ADVENTURES.length} aventuras esperando pelo Samuel</strong>
               <span className="adventure-hero__progress">
                 <Star size={17} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 {totalDone} de {ADVENTURES.length} concluídas
@@ -97,23 +98,17 @@ export default function Adventures() {
                         <>
                           {adventure.steps} passinhos
                           <span aria-hidden="true">·</span>
-                          {adventure.id === 'esconde-esconde'
-                            ? 'procurar'
-                            : adventure.id === 'festa-das-frutas'
-                              ? 'escolher'
-                              : 'guardar'}
+                          {adventure.action}
                         </>
                       )}
                     </span>
                   </span>
                   <span className="adventure-card__avatar" aria-hidden="true">
-                    {adventure.id === 'esconde-esconde' ? (
-                      <CharacterAvatar character={CHARACTERS_BY_ID.coala} size="sm" decorative />
-                    ) : adventure.id === 'festa-das-frutas' ? (
-                      <CharacterAvatar character={CHARACTERS_BY_ID.coelhinha} size="sm" decorative />
-                    ) : (
-                      <CharacterAvatar character={CHARACTERS_BY_ID.cachorrinho} size="sm" decorative />
-                    )}
+                    <CharacterAvatar
+                      character={CHARACTERS_BY_ID[adventure.characterId] ?? CHARACTERS_BY_ID.dino}
+                      size="sm"
+                      decorative
+                    />
                   </span>
                   <span className="adventure-card__go" aria-hidden="true">
                     <ArrowRight size={20} strokeWidth={2.8} />

@@ -21,11 +21,12 @@ A interface foi pensada para TV, em 1920 × 1080, e se adapta a telas menores.
 | Memória | Três níveis com 3, 4 e 6 pares |
 | Pintura | Desenhar com 9 cores, 3 pincéis, borracha, desfazer e moldes |
 | Música | Tocar notas com 3 instrumentos, ouvir 3 melodias e repetir ritmos |
-| Aventuras | Esconde-esconde, festa das frutas e casinha dos brinquedos |
+| Aventuras | Esconde-esconde, festa das frutas, casinha dos brinquedos, ponte das cores, foguete das formas e piquenique contado |
 
 Também estão implementados:
 
-- **Estrelinhas e conquistas**: 9 medalhas, contador de estrelas e página de recompensas.
+- **Estrelinhas e conquistas**: 10 medalhas, contador de estrelas e página de recompensas.
+- **Seis aventuras**: esconde-esconde, festa das frutas, casinha dos brinquedos, ponte das cores, foguete das formas e piquenique contado, com dicas, estrelas e celebração.
 - **Leitura guiada**: 5 brincadeiras — “Monte a frase”, “Leia e adivinhe”, “Rimas divertidas”, “Ache a palavra” e “Leia comigo” (historinhas), com narração, dicas e dificuldade crescente.
 - **Controle de Xbox**: D-pad e analógico movem o foco, A confirma e B volta; as dicas de controle aparecem só quando um controle está conectado.
 - **Progresso persistente**: mundos concluídos, animais descobertos, desenhos e ajustes.
@@ -170,6 +171,9 @@ versionCode 2, Android 6.0+, voz nativa em português).
 /aventuras/esconde-esconde
 /aventuras/festa-das-frutas
 /aventuras/casinha-dos-brinquedos
+/aventuras/ponte-das-cores
+/aventuras/foguete-das-formas
+/aventuras/piquenique-contado
 /recompensas                   Estrelinhas e conquistas
 /pais                          Área protegida dos adultos
 ```
@@ -369,8 +373,8 @@ automaticamente; não é preciso mexer no código.
 
 ## Verificação feita
 
-- `npm test`: 12 arquivos, 72 testes passando.
-- `npm run build`: 1698 módulos transformados; build concluída em `dist/`. Os
+- `npm test`: 12 arquivos, 75 testes passando.
+- `npm run build`: 1701 módulos transformados; build concluída em `dist/`. Os
   PNGs originais e os WebPs UUID não são incluídos; `dist/piper/` leva o motor
   WASM (~30 MB).
 - `npm run build:portable`: HTML único gerado em `dist-portable/index.html`.
@@ -378,17 +382,21 @@ automaticamente; não é preciso mexer no código.
   presentes, versionCode 2, assinatura V2, 1,47 MB, Android 6.0+ e voz nativa
   em português.
 - Navegação e fluxos testados no navegador: Início, Mundos, Cores, Números,
-  Letras, Leitura, Animais, Formas, Memória, Pintura, Música, as 3 Aventuras,
+  Letras, Leitura, Animais, Formas, Memória, Pintura, Música, as 6 Aventuras,
   Recompensas e Pais.
+- Três aventuras novas testadas na build de produção, com acerto, erro, dica no
+  segundo erro, estrela, troca de rodada e celebração: “A ponte das cores”,
+  “O foguete das formas” e “O piquenique contado”. O menu mostra 6 cartões em
+  grade, com o selo “Já vivida” depois da conclusão; sem erros no console.
 - Mundo da Leitura testado na build de produção: menu com 5 brincadeiras,
   “Monte a frase”, “Leia e adivinhe”, “Rimas divertidas”, “Ache a palavra” e
   “Leia comigo” (páginas, pergunta final e celebração), com acerto, dica,
   estrela, troca de rodada e feedback; sem erros no console.
-- Layout do Mundo da Leitura conferido em 1920×1080, 390×844 e na build de
-  produção, sem rolagem horizontal.
-- Navegação por setas do teclado verificada no Mundo da Leitura e na grade 3×3
-  de Mundos; o foco avança entre os botões visíveis e a página não rola na
-  horizontal.
+- Layout do Mundo da Leitura e das três aventuras novas conferido em 1920×1080,
+  390×844 e 320×568, sem rolagem horizontal.
+- Navegação por setas do teclado verificada no Mundo da Leitura, na grade 3×3
+  de Mundos e nas aventuras novas; o foco avança entre os botões visíveis e a
+  página não rola na horizontal.
 - Voz automática, escolha de voz, "Testar voz" e cadência suave verificados no
   navegador; a preferência de voz fica salva e volta à automática se a voz
   escolhida não existir.
