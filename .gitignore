@@ -12,6 +12,7 @@ public/piper/ort-wasm-simd-threaded.js
 .env.*
 coverage
 .vercel
+dist-apk/
 
 # Android e assinatura do APK
 android/.gradle/

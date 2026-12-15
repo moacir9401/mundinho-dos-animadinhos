@@ -124,6 +124,34 @@ A versão completa, com Cadu, PWA e cache offline, continua sendo a `dist/`
 servida por HTTP. O HTML único é uma cópia independente: atualizar um não
 atualiza o outro.
 
+### APK Android (offline)
+
+O app também pode ser instalado como APK no Android, sem loja e sem internet.
+O pacote embute o HTML único e usa o motor de voz do aparelho (Google TTS,
+Samsung TTS etc.), porque o WebView do Android não oferece a Web Speech API.
+
+Requisitos para gerar: JDK 21 e Android SDK com `platforms;android-36` e
+`build-tools;37.0.0`. Defina `JAVA_HOME` e `ANDROID_HOME` antes de compilar:
+
+```bash
+npm run build:portable
+node scripts/prepare-android.mjs
+cd android
+gradlew.bat assembleRelease
+```
+
+O `npm run android:apk` faz o mesmo e ainda regenera os ícones (precisa de
+Python com Pillow). O APK sai em
+`android/app/build/outputs/apk/release/app-release.apk`, assinado com a chave
+local em `android/keystore/` (fora do Git).
+
+Para instalar no tablet ou celular, ative "instalar de fontes desconhecidas" e
+abra o arquivo. O APK não se atualiza sozinho: gere e instale uma versão nova
+por cima da anterior, sempre com a mesma chave.
+
+APK gerado e validado: `dist-apk/Mundinho-dos-Animadinhos-1.1.0.apk` (1,47 MB,
+versionCode 2, Android 6.0+, voz nativa em português).
+
 ## Rotas
 
 ```text
@@ -346,6 +374,9 @@ automaticamente; não é preciso mexer no código.
   PNGs originais e os WebPs UUID não são incluídos; `dist/piper/` leva o motor
   WASM (~30 MB).
 - `npm run build:portable`: HTML único gerado em `dist-portable/index.html`.
+- APK Android 1.1.0 gerado e validado: HTML novo embutido, 5 brincadeiras
+  presentes, versionCode 2, assinatura V2, 1,47 MB, Android 6.0+ e voz nativa
+  em português.
 - Navegação e fluxos testados no navegador: Início, Mundos, Cores, Números,
   Letras, Leitura, Animais, Formas, Memória, Pintura, Música, as 3 Aventuras,
   Recompensas e Pais.
