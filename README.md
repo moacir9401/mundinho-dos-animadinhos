@@ -15,7 +15,7 @@ A interface foi pensada para TV, em 1920 × 1080, e se adapta a telas menores.
 | Cores | Achar a cor pedida e separar objetos nas cestas certas |
 | Números | Contar de 1 a 10 tocando nos objetos e escolher o número |
 | Letras | Explorar o alfabeto A–Z e achar letras / primeiras letras |
-| Leitura | Monte a frase palavra por palavra e leia pistas para adivinhar |
+| Leitura | Monte frases, leia pistas, rime, ache palavras e leia historinhas |
 | Animais | Conhecer 10 animais, ouvir nome, som e curiosidade |
 | Formas | Achar a forma pedida e encaixar formas no lugar certo |
 | Memória | Três níveis com 3, 4 e 6 pares |
@@ -26,7 +26,7 @@ A interface foi pensada para TV, em 1920 × 1080, e se adapta a telas menores.
 Também estão implementados:
 
 - **Estrelinhas e conquistas**: 9 medalhas, contador de estrelas e página de recompensas.
-- **Leitura guiada**: “Monte a frase” e “Leia e adivinhe”, com narração, dicas e dificuldade crescente.
+- **Leitura guiada**: 5 brincadeiras — “Monte a frase”, “Leia e adivinhe”, “Rimas divertidas”, “Ache a palavra” e “Leia comigo” (historinhas), com narração, dicas e dificuldade crescente.
 - **Controle de Xbox**: D-pad e analógico movem o foco, A confirma e B volta; as dicas de controle aparecem só quando um controle está conectado.
 - **Progresso persistente**: mundos concluídos, animais descobertos, desenhos e ajustes.
 - **Narração em pt-BR** suave e natural, com escolha automática da melhor voz do aparelho; efeitos gerados por Web Audio e nenhum áudio se sobrepõe.
@@ -132,7 +132,7 @@ atualiza o outro.
 /cores                         Mundo das Cores
 /numeros                       Mundo dos Números
 /letras                        Mundo das Letras
-/leitura                       Mundo da Leitura (frases e adivinhas)
+/leitura                       Mundo da Leitura (5 brincadeiras de leitura)
 /animais                       Mundo dos Animais
 /formas                        Mundo das Formas
 /memoria                       Jogo da Memória
@@ -341,7 +341,7 @@ automaticamente; não é preciso mexer no código.
 
 ## Verificação feita
 
-- `npm test`: 12 arquivos, 69 testes passando.
+- `npm test`: 12 arquivos, 72 testes passando.
 - `npm run build`: 1698 módulos transformados; build concluída em `dist/`. Os
   PNGs originais e os WebPs UUID não são incluídos; `dist/piper/` leva o motor
   WASM (~30 MB).
@@ -349,9 +349,12 @@ automaticamente; não é preciso mexer no código.
 - Navegação e fluxos testados no navegador: Início, Mundos, Cores, Números,
   Letras, Leitura, Animais, Formas, Memória, Pintura, Música, as 3 Aventuras,
   Recompensas e Pais.
-- Mundo da Leitura testado na build de produção: menu, “Monte a frase” com
-  palavras embaralhadas, acerto, estrela, troca de rodada e “Leia e adivinhe”
-  com pista, três figuras e feedback; sem erros no console.
+- Mundo da Leitura testado na build de produção: menu com 5 brincadeiras,
+  “Monte a frase”, “Leia e adivinhe”, “Rimas divertidas”, “Ache a palavra” e
+  “Leia comigo” (páginas, pergunta final e celebração), com acerto, dica,
+  estrela, troca de rodada e feedback; sem erros no console.
+- Layout do Mundo da Leitura conferido em 1920×1080, 390×844 e na build de
+  produção, sem rolagem horizontal.
 - Navegação por setas do teclado verificada no Mundo da Leitura e na grade 3×3
   de Mundos; o foco avança entre os botões visíveis e a página não rola na
   horizontal.

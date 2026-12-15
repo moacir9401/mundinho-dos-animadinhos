@@ -13,11 +13,13 @@ export default function TopBar({
   backLabel = 'Voltar',
   showStars = true,
   showAudio = true,
+  onBack,
 }) {
   const navigate = useNavigate()
   const { progress } = useApp()
+  const handleBack = onBack ?? (() => navigate(backTo))
   const { isNavigating, gamepadIndex } = useGamepad({
-    onBack: () => navigate(backTo),
+    onBack: handleBack,
   })
 
   return (
@@ -27,7 +29,7 @@ export default function TopBar({
           <button
             type="button"
             className="topbar__back"
-            onClick={() => navigate(backTo)}
+            onClick={handleBack}
             aria-label={backLabel}
             title={backLabel}
           >

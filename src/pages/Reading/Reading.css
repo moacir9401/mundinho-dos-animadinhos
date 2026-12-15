@@ -14,10 +14,10 @@
 
 .reading-menu__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2.4vw, 24px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
   width: 100%;
-  max-width: 820px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
@@ -26,15 +26,16 @@
   --reading-card-dark: #0b6482;
   --reading-card-light: #e0f7ff;
   position: relative;
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.4vh, 14px);
+  gap: clamp(6px, 1vh, 10px);
   min-width: 0;
-  min-height: clamp(190px, 32vh, 280px);
-  padding: clamp(16px, 2.6vw, 26px);
-  border-radius: clamp(26px, 3.6vw, 38px);
+  min-height: clamp(150px, 20vh, 190px);
+  padding: clamp(12px, 1.6vw, 18px);
+  border-radius: clamp(22px, 3vw, 32px);
   background:
     radial-gradient(circle at 84% 10%, rgba(255, 255, 255, 0.9) 0 58px, transparent 59px),
     radial-gradient(circle at 8% 94%, rgba(255, 255, 255, 0.55) 0 70px, transparent 71px),
@@ -46,10 +47,36 @@
   transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
 }
 
+.reading-menu__card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.reading-menu__card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
 .reading-menu__card--build {
   --reading-card: #ff8c42;
   --reading-card-dark: #c75f18;
   --reading-card-light: #ffecdc;
+}
+
+.reading-menu__card--rhyme {
+  --reading-card: #9b5de5;
+  --reading-card-dark: #6f36b5;
+  --reading-card-light: #f0e5ff;
+}
+
+.reading-menu__card--words {
+  --reading-card: #2ec4a6;
+  --reading-card-dark: #13856f;
+  --reading-card-light: #defaf4;
+}
+
+.reading-menu__card--story {
+  --reading-card: #d99b00;
+  --reading-card-dark: #9a6d00;
+  --reading-card-light: #fff4cc;
 }
 
 .reading-menu__card:hover {
@@ -62,11 +89,11 @@
 }
 
 .reading-menu__icon {
-  width: clamp(68px, 12vw, 92px);
-  height: clamp(68px, 12vw, 92px);
+  width: clamp(54px, 6vw, 68px);
+  height: clamp(54px, 6vw, 68px);
   display: grid;
   place-items: center;
-  border-radius: 28px;
+  border-radius: 22px;
   background: rgba(255, 255, 255, 0.94);
   border: 3px solid #fff;
   box-shadow: 0 5px 0 rgba(64, 50, 92, 0.1);
@@ -76,18 +103,18 @@
 .reading-menu__text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .reading-menu__text strong {
-  font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
   font-weight: 800;
   line-height: 1.05;
   color: var(--ink);
 }
 
 .reading-menu__text small {
-  font-size: clamp(0.76rem, 1.8vw, 0.95rem);
+  font-size: clamp(0.72rem, 1.35vw, 0.86rem);
   line-height: 1.25;
   color: var(--ink-soft);
   font-weight: 600;
@@ -102,7 +129,7 @@
   border-radius: var(--radius-pill);
   background: var(--reading-card);
   color: #fff;
-  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-size: clamp(0.76rem, 1.6vw, 0.9rem);
   font-weight: 800;
   box-shadow: 0 3px 0 var(--reading-card-dark);
 }
@@ -197,7 +224,11 @@
 }
 
 .sentence-board__listen,
-.riddle-card__listen {
+.riddle-card__listen,
+.rhyme-card__listen,
+.word-match-card__listen,
+.story-card__listen,
+.story-question__listen {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -214,12 +245,20 @@
 }
 
 .sentence-board__listen:hover,
-.riddle-card__listen:hover {
+.riddle-card__listen:hover,
+.rhyme-card__listen:hover,
+.word-match-card__listen:hover,
+.story-card__listen:hover,
+.story-question__listen:hover {
   transform: translateY(-2px);
 }
 
 .sentence-board__listen:active,
-.riddle-card__listen:active {
+.riddle-card__listen:active,
+.rhyme-card__listen:active,
+.word-match-card__listen:active,
+.story-card__listen:active,
+.story-question__listen:active {
   transform: translateY(2px);
 }
 
@@ -280,40 +319,42 @@
   animation: glow-hint 0.9s ease-in-out infinite;
 }
 
-/* =========================== LER E ADIVINHAR ============================= */
+/* =================== PAINEL COMUM DAS BRINCADEIRAS ======================= */
 
-.riddle-card {
+.reading-panel {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.1vh, 10px);
+  gap: clamp(6px, 1.1vh, 12px);
   width: 100%;
   max-width: 860px;
   margin: 0 auto;
   padding: clamp(14px, 2.4vw, 24px) clamp(16px, 3.4vw, 34px);
   border-radius: clamp(24px, 3.4vw, 34px);
   background:
-    radial-gradient(circle at 94% 4%, color-mix(in srgb, var(--riddle-accent) 16%, white) 0 90px, transparent 91px),
+    radial-gradient(circle at 94% 4%, color-mix(in srgb, var(--reading-accent) 16%, white) 0 90px, transparent 91px),
     var(--paper);
   border: 4px solid #fff;
-  box-shadow: 0 8px 0 color-mix(in srgb, var(--riddle-accent) 48%, #6b5b8a), var(--shadow-md);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--reading-accent) 48%, #6b5b8a), var(--shadow-md);
   text-align: center;
 }
 
-.riddle-card__tag {
+.reading-tag {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 3px 11px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--riddle-accent) 18%, white);
-  color: color-mix(in srgb, var(--riddle-accent) 65%, #40325c);
+  background: color-mix(in srgb, var(--reading-accent) 18%, white);
+  color: color-mix(in srgb, var(--reading-accent) 65%, #40325c);
   font-size: clamp(0.62rem, 1.5vw, 0.76rem);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* =========================== LER E ADIVINHAR ============================= */
 
 .riddle-card__clue {
   max-width: 46ch;
@@ -354,27 +395,204 @@
   letter-spacing: 0.01em;
 }
 
+/* =========================== RIMAS DIVERTIDAS ============================ */
+
+.rhyme-card {
+  max-width: 720px;
+}
+
+.rhyme-card__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.rhyme-card__emoji {
+  font-size: clamp(2.8rem, 7vw, 4.2rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(64, 50, 92, 0.12));
+}
+
+.rhyme-card__word {
+  font-size: clamp(2.1rem, 5.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* ============================ ACHE A PALAVRA ============================= */
+
+.word-match-card {
+  max-width: 720px;
+}
+
+.word-match-card__emoji {
+  font-size: clamp(3.4rem, 9vw, 5.4rem);
+  line-height: 1;
+  filter: drop-shadow(0 5px 4px rgba(64, 50, 92, 0.14));
+  animation: bob 3.4s ease-in-out infinite;
+}
+
+.word-match-card__hint {
+  font-size: clamp(0.92rem, 2.1vw, 1.12rem);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.reading-word-option {
+  min-height: clamp(108px, 17vh, 154px);
+}
+
+.reading-word-option .option-tile__content {
+  display: none;
+}
+
+.reading-word-option .option-tile__label {
+  padding: 10px 2px;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  letter-spacing: 0.02em;
+}
+
+/* ============================= LEA COMIGO ================================ */
+
+.story-game {
+  gap: clamp(8px, 1.6vh, 16px);
+}
+
+.story-card {
+  max-width: 880px;
+}
+
+.story-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-card__title {
+  color: var(--ink-soft);
+  font-size: clamp(0.86rem, 1.9vw, 1.05rem);
+  font-weight: 800;
+}
+
+.story-card__scene {
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  filter: drop-shadow(0 5px 4px rgba(64, 50, 92, 0.14));
+  animation: bob 3.4s ease-in-out infinite;
+}
+
+.story-card__text {
+  max-width: 42ch;
+  font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.story-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.story-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--reading-accent) 10%, white);
+  border: 2px solid color-mix(in srgb, var(--reading-accent) 28%, white);
+  color: color-mix(in srgb, var(--reading-accent) 72%, #40325c);
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--reading-accent) 20%, white);
+  transition: transform 0.15s var(--ease-bounce);
+}
+
+.story-page-btn:hover {
+  transform: translateY(-2px);
+}
+
+.story-page-btn:active {
+  transform: translateY(2px);
+}
+
+.story-page-btn--next {
+  background: var(--reading-accent);
+  border-color: var(--reading-accent);
+  color: #fff;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--reading-accent) 65%, #40325c);
+}
+
+.story-question {
+  max-width: 780px;
+}
+
+.story-question__text {
+  max-width: 44ch;
+  font-size: clamp(1.3rem, 3vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
 /* ============================== RESPONSIVO ============================== */
+
+@media (max-width: 860px) {
+  .reading-menu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+  }
+
+  .reading-menu__card,
+  .reading-menu__card:nth-child(4),
+  .reading-menu__card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .reading-menu__card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - clamp(6px, 0.9vw, 10px));
+  }
+}
 
 @media (max-width: 640px) {
   .reading-menu__grid {
     grid-template-columns: 1fr;
     gap: 10px;
+    max-width: none;
   }
 
-  .reading-menu__card {
-    min-height: 150px;
+  .reading-menu__card,
+  .reading-menu__card:last-child {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+    min-height: 132px;
     flex-direction: row;
     justify-content: flex-start;
     text-align: left;
-    padding: 14px;
+    padding: 12px;
   }
 
   .reading-menu__icon {
-    width: 62px;
-    height: 62px;
+    width: 58px;
+    height: 58px;
     flex: 0 0 auto;
-    border-radius: 20px;
+    border-radius: 19px;
   }
 
   .reading-menu__text {
@@ -388,9 +606,41 @@
   .reading-menu__text small {
     max-width: 24ch;
   }
+
+  .story-card__text {
+    font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+  }
 }
 
 @media (max-width: 480px) {
+  .reading-menu__card,
+  .reading-menu__card:last-child {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    grid-template-areas:
+      'icon text'
+      'go text';
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 6px;
+  }
+
+  .reading-menu__icon {
+    grid-area: icon;
+    align-self: start;
+  }
+
+  .reading-menu__text {
+    grid-area: text;
+  }
+
+  .reading-menu__go {
+    grid-area: go;
+    align-self: end;
+    justify-self: start;
+    padding: 4px 11px;
+  }
+
   .sentence-board {
     padding: 12px 10px;
   }
@@ -420,6 +670,28 @@
   .reading-option .option-tile__label {
     font-size: 0.92rem;
   }
+
+  .reading-word-option .option-tile__label {
+    font-size: 1.05rem;
+  }
+
+  .rhyme-card__word {
+    font-size: 1.9rem;
+  }
+
+  .story-card {
+    padding: 12px 12px 14px;
+  }
+
+  .story-card__scene {
+    font-size: 2.8rem;
+  }
+
+  .story-page-btn,
+  .story-card__listen,
+  .story-question__listen {
+    padding: 6px 11px;
+  }
 }
 
 @media (max-height: 700px) {
@@ -428,8 +700,18 @@
   }
 
   .reading-menu__card {
-    min-height: 160px;
-    padding: 12px;
+    min-height: 132px;
+    padding: 10px 12px;
+  }
+
+  .reading-menu__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+  }
+
+  .reading-menu__text small {
+    font-size: 0.7rem;
   }
 
   .sentence-board {
@@ -448,7 +730,7 @@
     min-height: 44px;
   }
 
-  .riddle-card {
+  .reading-panel {
     padding: 10px 16px;
   }
 
@@ -458,5 +740,17 @@
 
   .reading-option {
     min-height: 108px;
+  }
+
+  .reading-word-option {
+    min-height: 92px;
+  }
+
+  .story-card__scene {
+    font-size: 2.6rem;
+  }
+
+  .story-card__text {
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
   }
 }

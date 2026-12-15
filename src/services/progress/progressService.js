@@ -314,7 +314,7 @@ export const BADGES = [
   {
     id: 'pequeno-leitor',
     title: 'Pequeno leitor',
-    description: 'Completou o Mundo da Leitura',
+    description: 'Completou uma brincadeira de leitura',
     emoji: '📖',
     test: (progress) => progress.activities.leitura?.completed === true,
   },

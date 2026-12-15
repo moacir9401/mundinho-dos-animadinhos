@@ -1,7 +1,7 @@
 /**
  * Conteúdo do Mundo da Leitura.
- * Frases curtas, com palavras do dia a dia, para a criança montar e ler.
- * As pistas usam frases simples e uma resposta entre três figuras.
+ * Frases curtas, pistas, rimas, palavras e historinhas com vocabulário do dia
+ * a dia, para a criança ler, ouvir e brincar.
  */
 
 export const SENTENCES = [
@@ -76,6 +76,48 @@ export const SENTENCES = [
     words: ['A', 'chuva', 'molha', 'o', 'jardim'],
     emoji: '🌧️🌷',
     color: '#6bb7e8',
+  },
+  {
+    id: 'peixe-mar',
+    words: ['O', 'peixe', 'nada', 'no', 'mar'],
+    emoji: '🐟🌊',
+    color: '#118ab2',
+  },
+  {
+    id: 'estrela-ceu',
+    words: ['A', 'estrela', 'brilha', 'no', 'céu'],
+    emoji: '⭐🌌',
+    color: '#5b6ee1',
+  },
+  {
+    id: 'coelho-cenoura',
+    words: ['O', 'coelho', 'come', 'cenoura'],
+    emoji: '🐰🥕',
+    color: '#f28f3b',
+  },
+  {
+    id: 'borboleta-flor',
+    words: ['A', 'borboleta', 'voa', 'na', 'flor'],
+    emoji: '🦋🌸',
+    color: '#ff7ac6',
+  },
+  {
+    id: 'pintinho-quintal',
+    words: ['O', 'pintinho', 'pia', 'no', 'quintal'],
+    emoji: '🐤🏡',
+    color: '#ffb703',
+  },
+  {
+    id: 'vovo-historia',
+    words: ['A', 'vovó', 'conta', 'uma', 'história'],
+    emoji: '👵📖',
+    color: '#9b5de5',
+  },
+  {
+    id: 'menino-alegria',
+    words: ['O', 'menino', 'pula', 'de', 'alegria'],
+    emoji: '👦🤸',
+    color: '#2ec4a6',
   },
 ]
 
@@ -223,5 +265,575 @@ export const RIDDLES = [
       { id: 'bicicleta', label: 'Bicicleta', emoji: '🚲' },
       { id: 'trem', label: 'Trem', emoji: '🚂' },
     ],
+  },
+  {
+    id: 'peixe',
+    clue: 'Vivo na água, tenho escamas e não sei voar.',
+    answerId: 'peixe',
+    answerArticle: 'o',
+    color: '#118ab2',
+    options: [
+      { id: 'peixe', label: 'Peixe', emoji: '🐟' },
+      { id: 'gato', label: 'Gato', emoji: '🐱' },
+      { id: 'passarinho', label: 'Passarinho', emoji: '🐦' },
+    ],
+  },
+  {
+    id: 'estrela',
+    clue: 'Fico no céu à noite e brilho bem pequenininha.',
+    answerId: 'estrela',
+    answerArticle: 'a',
+    color: '#5b6ee1',
+    options: [
+      { id: 'estrela', label: 'Estrela', emoji: '⭐' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+      { id: 'lua', label: 'Lua', emoji: '🌙' },
+    ],
+  },
+  {
+    id: 'flor',
+    clue: 'Tenho pétalas coloridas e cheirinho gostoso.',
+    answerId: 'flor',
+    answerArticle: 'a',
+    color: '#ff7ac6',
+    options: [
+      { id: 'flor', label: 'Flor', emoji: '🌸' },
+      { id: 'arvore', label: 'Árvore', emoji: '🌳' },
+      { id: 'banana', label: 'Banana', emoji: '🍌' },
+    ],
+  },
+  {
+    id: 'bicicleta',
+    clue: 'Tenho duas rodas, pedais e não tenho motor.',
+    answerId: 'bicicleta',
+    answerArticle: 'a',
+    color: '#e05252',
+    options: [
+      { id: 'bicicleta', label: 'Bicicleta', emoji: '🚲' },
+      { id: 'carro', label: 'Carro', emoji: '🚗' },
+      { id: 'trem', label: 'Trem', emoji: '🚂' },
+    ],
+  },
+  {
+    id: 'chuva',
+    clue: 'Caio do céu em gotinhas e molho o jardim.',
+    answerId: 'chuva',
+    answerArticle: 'a',
+    color: '#6bb7e8',
+    options: [
+      { id: 'chuva', label: 'Chuva', emoji: '🌧️' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+      { id: 'vento', label: 'Vento', emoji: '💨' },
+    ],
+  },
+  {
+    id: 'livro',
+    clue: 'Tenho páginas e historinhas. Quem me abre aprende e sonha.',
+    answerId: 'livro',
+    answerArticle: 'o',
+    color: '#9b5de5',
+    options: [
+      { id: 'livro', label: 'Livro', emoji: '📖' },
+      { id: 'bola', label: 'Bola', emoji: '⚽' },
+      { id: 'chave', label: 'Chave', emoji: '🔑' },
+    ],
+  },
+  {
+    id: 'sapato',
+    clue: 'Fico no pé e levo você para passear.',
+    answerId: 'sapato',
+    answerArticle: 'o',
+    color: '#c98b3f',
+    options: [
+      { id: 'sapato', label: 'Sapato', emoji: '👟' },
+      { id: 'chapeu', label: 'Chapéu', emoji: '👒' },
+      { id: 'luva', label: 'Luva', emoji: '🧤' },
+    ],
+  },
+]
+
+/**
+ * Rimas: a criança lê a palavra e escolhe a que termina com o mesmo som.
+ * Cada rodada tem uma única resposta que rima.
+ */
+export const RHYMES = [
+  {
+    id: 'gato',
+    word: 'Gato',
+    emoji: '🐱',
+    color: '#ff8c42',
+    answerId: 'pato',
+    options: [
+      { id: 'pato', label: 'Pato', emoji: '🦆' },
+      { id: 'bola', label: 'Bola', emoji: '⚽' },
+      { id: 'casa', label: 'Casa', emoji: '🏠' },
+    ],
+  },
+  {
+    id: 'mao',
+    word: 'Mão',
+    emoji: '✋',
+    color: '#f2b705',
+    answerId: 'pao',
+    options: [
+      { id: 'pao', label: 'Pão', emoji: '🍞' },
+      { id: 'pe', label: 'Pé', emoji: '🦶' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+    ],
+  },
+  {
+    id: 'lua',
+    word: 'Lua',
+    emoji: '🌙',
+    color: '#5b6ee1',
+    answerId: 'rua',
+    options: [
+      { id: 'rua', label: 'Rua', emoji: '🛣️' },
+      { id: 'mar', label: 'Mar', emoji: '🌊' },
+      { id: 'mel', label: 'Mel', emoji: '🍯' },
+    ],
+  },
+  {
+    id: 'uva',
+    word: 'Uva',
+    emoji: '🍇',
+    color: '#9b5de5',
+    answerId: 'chuva',
+    options: [
+      { id: 'chuva', label: 'Chuva', emoji: '🌧️' },
+      { id: 'gato', label: 'Gato', emoji: '🐱' },
+      { id: 'pao', label: 'Pão', emoji: '🍞' },
+    ],
+  },
+  {
+    id: 'flor',
+    word: 'Flor',
+    emoji: '🌸',
+    color: '#ff7ac6',
+    answerId: 'cor',
+    options: [
+      { id: 'cor', label: 'Cor', emoji: '🎨' },
+      { id: 'casa', label: 'Casa', emoji: '🏠' },
+      { id: 'pato', label: 'Pato', emoji: '🦆' },
+    ],
+  },
+  {
+    id: 'abelha',
+    word: 'Abelha',
+    emoji: '🐝',
+    color: '#d6a700',
+    answerId: 'orelha',
+    options: [
+      { id: 'orelha', label: 'Orelha', emoji: '👂' },
+      { id: 'boca', label: 'Boca', emoji: '👄' },
+      { id: 'nariz', label: 'Nariz', emoji: '👃' },
+    ],
+  },
+  {
+    id: 'sapato',
+    word: 'Sapato',
+    emoji: '👟',
+    color: '#c98b3f',
+    answerId: 'pato',
+    options: [
+      { id: 'pato', label: 'Pato', emoji: '🦆' },
+      { id: 'meia', label: 'Meia', emoji: '🧦' },
+      { id: 'bola', label: 'Bola', emoji: '⚽' },
+    ],
+  },
+  {
+    id: 'rato',
+    word: 'Rato',
+    emoji: '🐭',
+    color: '#9aa0b5',
+    answerId: 'gato',
+    options: [
+      { id: 'gato', label: 'Gato', emoji: '🐱' },
+      { id: 'lua', label: 'Lua', emoji: '🌙' },
+      { id: 'pao', label: 'Pão', emoji: '🍞' },
+    ],
+  },
+  {
+    id: 'sol',
+    word: 'Sol',
+    emoji: '☀️',
+    color: '#ffb703',
+    answerId: 'caracol',
+    options: [
+      { id: 'caracol', label: 'Caracol', emoji: '🐌' },
+      { id: 'lua', label: 'Lua', emoji: '🌙' },
+      { id: 'pe', label: 'Pé', emoji: '🦶' },
+    ],
+  },
+  {
+    id: 'janela',
+    word: 'Janela',
+    emoji: '🪟',
+    color: '#26b5d8',
+    answerId: 'panela',
+    options: [
+      { id: 'panela', label: 'Panela', emoji: '🍳' },
+      { id: 'porta', label: 'Porta', emoji: '🚪' },
+      { id: 'cama', label: 'Cama', emoji: '🛏️' },
+    ],
+  },
+  {
+    id: 'boneca',
+    word: 'Boneca',
+    emoji: '🪆',
+    color: '#ef476f',
+    answerId: 'caneca',
+    options: [
+      { id: 'caneca', label: 'Caneca', emoji: '☕' },
+      { id: 'bola', label: 'Bola', emoji: '⚽' },
+      { id: 'casa', label: 'Casa', emoji: '🏠' },
+    ],
+  },
+  {
+    id: 'mel',
+    word: 'Mel',
+    emoji: '🍯',
+    color: '#e8c26a',
+    answerId: 'anel',
+    options: [
+      { id: 'anel', label: 'Anel', emoji: '💍' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+      { id: 'pao', label: 'Pão', emoji: '🍞' },
+    ],
+  },
+  {
+    id: 'ceu',
+    word: 'Céu',
+    emoji: '🌤️',
+    color: '#6bb7e8',
+    answerId: 'chapeu',
+    options: [
+      { id: 'chapeu', label: 'Chapéu', emoji: '👒' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+      { id: 'lua', label: 'Lua', emoji: '🌙' },
+    ],
+  },
+  {
+    id: 'pe',
+    word: 'Pé',
+    emoji: '🦶',
+    color: '#2ec4a6',
+    answerId: 'jacare',
+    options: [
+      { id: 'jacare', label: 'Jacaré', emoji: '🐊' },
+      { id: 'mao', label: 'Mão', emoji: '✋' },
+      { id: 'sol', label: 'Sol', emoji: '☀️' },
+    ],
+  },
+]
+
+/**
+ * Palavra e figura: a criança olha a imagem e lê as palavras para achar a
+ * que combina. As opções não mostram figuras, para incentivar a leitura.
+ */
+export const WORD_MATCHES = [
+  {
+    id: 'gato',
+    word: 'Gato',
+    article: 'o',
+    emoji: '🐱',
+    color: '#ff8c42',
+    answerId: 'gato',
+    options: [
+      { id: 'gato', label: 'Gato' },
+      { id: 'pato', label: 'Pato' },
+      { id: 'bola', label: 'Bola' },
+    ],
+  },
+  {
+    id: 'bola',
+    word: 'Bola',
+    article: 'a',
+    emoji: '⚽',
+    color: '#3a86ff',
+    answerId: 'bola',
+    options: [
+      { id: 'bola', label: 'Bola' },
+      { id: 'gato', label: 'Gato' },
+      { id: 'sol', label: 'Sol' },
+    ],
+  },
+  {
+    id: 'sol',
+    word: 'Sol',
+    article: 'o',
+    emoji: '☀️',
+    color: '#ffb703',
+    answerId: 'sol',
+    options: [
+      { id: 'sol', label: 'Sol' },
+      { id: 'lua', label: 'Lua' },
+      { id: 'pao', label: 'Pão' },
+    ],
+  },
+  {
+    id: 'flor',
+    word: 'Flor',
+    article: 'a',
+    emoji: '🌸',
+    color: '#ff7ac6',
+    answerId: 'flor',
+    options: [
+      { id: 'flor', label: 'Flor' },
+      { id: 'casa', label: 'Casa' },
+      { id: 'pe', label: 'Pé' },
+    ],
+  },
+  {
+    id: 'casa',
+    word: 'Casa',
+    article: 'a',
+    emoji: '🏠',
+    color: '#e8c26a',
+    answerId: 'casa',
+    options: [
+      { id: 'casa', label: 'Casa' },
+      { id: 'bola', label: 'Bola' },
+      { id: 'uva', label: 'Uva' },
+    ],
+  },
+  {
+    id: 'pato',
+    word: 'Pato',
+    article: 'o',
+    emoji: '🦆',
+    color: '#26b5d8',
+    answerId: 'pato',
+    options: [
+      { id: 'pato', label: 'Pato' },
+      { id: 'gato', label: 'Gato' },
+      { id: 'mel', label: 'Mel' },
+    ],
+  },
+  {
+    id: 'lua',
+    word: 'Lua',
+    article: 'a',
+    emoji: '🌙',
+    color: '#5b6ee1',
+    answerId: 'lua',
+    options: [
+      { id: 'lua', label: 'Lua' },
+      { id: 'rua', label: 'Rua' },
+      { id: 'sol', label: 'Sol' },
+    ],
+  },
+  {
+    id: 'cachorro',
+    word: 'Cachorro',
+    article: 'o',
+    emoji: '🐶',
+    color: '#2ec4a6',
+    answerId: 'cachorro',
+    options: [
+      { id: 'cachorro', label: 'Cachorro' },
+      { id: 'gato', label: 'Gato' },
+      { id: 'pato', label: 'Pato' },
+    ],
+  },
+  {
+    id: 'peixe',
+    word: 'Peixe',
+    article: 'o',
+    emoji: '🐟',
+    color: '#118ab2',
+    answerId: 'peixe',
+    options: [
+      { id: 'peixe', label: 'Peixe' },
+      { id: 'flor', label: 'Flor' },
+      { id: 'casa', label: 'Casa' },
+    ],
+  },
+  {
+    id: 'carro',
+    word: 'Carro',
+    article: 'o',
+    emoji: '🚗',
+    color: '#ef476f',
+    answerId: 'carro',
+    options: [
+      { id: 'carro', label: 'Carro' },
+      { id: 'bola', label: 'Bola' },
+      { id: 'pao', label: 'Pão' },
+    ],
+  },
+  {
+    id: 'maca',
+    word: 'Maçã',
+    article: 'a',
+    emoji: '🍎',
+    color: '#e05252',
+    answerId: 'maca',
+    options: [
+      { id: 'maca', label: 'Maçã' },
+      { id: 'uva', label: 'Uva' },
+      { id: 'mel', label: 'Mel' },
+    ],
+  },
+  {
+    id: 'coruja',
+    word: 'Coruja',
+    article: 'a',
+    emoji: '🦉',
+    color: '#9b5de5',
+    answerId: 'coruja',
+    options: [
+      { id: 'coruja', label: 'Coruja' },
+      { id: 'cachorro', label: 'Cachorro' },
+      { id: 'gato', label: 'Gato' },
+    ],
+  },
+  {
+    id: 'elefante',
+    word: 'Elefante',
+    article: 'o',
+    emoji: '🐘',
+    color: '#9aa0b5',
+    answerId: 'elefante',
+    options: [
+      { id: 'elefante', label: 'Elefante' },
+      { id: 'pato', label: 'Pato' },
+      { id: 'peixe', label: 'Peixe' },
+    ],
+  },
+  {
+    id: 'trem',
+    word: 'Trem',
+    article: 'o',
+    emoji: '🚂',
+    color: '#c98b3f',
+    answerId: 'trem',
+    options: [
+      { id: 'trem', label: 'Trem' },
+      { id: 'carro', label: 'Carro' },
+      { id: 'sol', label: 'Sol' },
+    ],
+  },
+  {
+    id: 'banana',
+    word: 'Banana',
+    article: 'a',
+    emoji: '🍌',
+    color: '#f2b705',
+    answerId: 'banana',
+    options: [
+      { id: 'banana', label: 'Banana' },
+      { id: 'maca', label: 'Maçã' },
+      { id: 'bola', label: 'Bola' },
+    ],
+  },
+  {
+    id: 'sapato',
+    word: 'Sapato',
+    article: 'o',
+    emoji: '👟',
+    color: '#2ec4a6',
+    answerId: 'sapato',
+    options: [
+      { id: 'sapato', label: 'Sapato' },
+      { id: 'meia', label: 'Meia' },
+      { id: 'chapeu', label: 'Chapéu' },
+    ],
+  },
+  {
+    id: 'livro',
+    word: 'Livro',
+    article: 'o',
+    emoji: '📖',
+    color: '#9b5de5',
+    answerId: 'livro',
+    options: [
+      { id: 'livro', label: 'Livro' },
+      { id: 'bola', label: 'Bola' },
+      { id: 'chave', label: 'Chave' },
+    ],
+  },
+  {
+    id: 'bicicleta',
+    word: 'Bicicleta',
+    article: 'a',
+    emoji: '🚲',
+    color: '#e05252',
+    answerId: 'bicicleta',
+    options: [
+      { id: 'bicicleta', label: 'Bicicleta' },
+      { id: 'carro', label: 'Carro' },
+      { id: 'trem', label: 'Trem' },
+    ],
+  },
+]
+
+/**
+ * Historinhas curtas para ler junto. Cada página tem uma frase e uma cena;
+ * no final, uma pergunta simples retoma o que foi lido.
+ */
+export const STORIES = [
+  {
+    id: 'lua-dorminhoca',
+    title: 'A lua dorminhoca',
+    emoji: '🌙',
+    color: '#5b6ee1',
+    pages: [
+      { text: 'A lua acorda no céu.', emoji: '🌙' },
+      { text: 'As estrelas dizem boa noite.', emoji: '⭐✨' },
+      { text: 'O sol chega devagarinho.', emoji: '🌅' },
+      { text: 'A lua boceja e vai dormir.', emoji: '🌙💤' },
+    ],
+    question: {
+      text: 'O que a lua fez no fim da história?',
+      answerId: 'dormiu',
+      options: [
+        { id: 'dormiu', label: 'Dormiu', emoji: '😴' },
+        { id: 'pulou', label: 'Pulou', emoji: '🤸' },
+        { id: 'cantou', label: 'Cantou', emoji: '🎤' },
+      ],
+    },
+  },
+  {
+    id: 'gato-novelo',
+    title: 'O gato e o novelo',
+    emoji: '🐱',
+    color: '#ff8c42',
+    pages: [
+      { text: 'O gato achou um novelo de lã.', emoji: '🐱🧶' },
+      { text: 'Ele empurrou o novelo com a pata.', emoji: '🐾🧶' },
+      { text: 'O novelo rolou pela sala.', emoji: '🧶➡️' },
+      { text: 'O gato dormiu abraçado ao novelo.', emoji: '😺💤' },
+    ],
+    question: {
+      text: 'Com o que o gato brincou?',
+      answerId: 'novelo',
+      options: [
+        { id: 'novelo', label: 'Novelo', emoji: '🧶' },
+        { id: 'bola', label: 'Bola', emoji: '⚽' },
+        { id: 'caixa', label: 'Caixa', emoji: '📦' },
+      ],
+    },
+  },
+  {
+    id: 'sementinha',
+    title: 'A sementinha',
+    emoji: '🌱',
+    color: '#2ec4a6',
+    pages: [
+      { text: 'A menina plantou uma sementinha.', emoji: '👧🌱' },
+      { text: 'Ela regou todos os dias.', emoji: '💧🌱' },
+      { text: 'O sol aqueceu a terra.', emoji: '☀️🌱' },
+      { text: 'Nasceu uma flor amarela.', emoji: '🌻' },
+    ],
+    question: {
+      text: 'O que nasceu no fim da história?',
+      answerId: 'flor',
+      options: [
+        { id: 'flor', label: 'Flor', emoji: '🌻' },
+        { id: 'borboleta', label: 'Borboleta', emoji: '🦋' },
+        { id: 'arvore', label: 'Árvore', emoji: '🌳' },
+      ],
+    },
   },
 ]

@@ -55,7 +55,7 @@ export const WORLDS = [
     color: '#118ab2',
     colorDark: '#0b6482',
     light: '#e0f7ff',
-    description: 'Monte frases e leia pistas',
+    description: 'Leia frases, pistas, rimas e histórias',
   },
   {
     id: 'animais',

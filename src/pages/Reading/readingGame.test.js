@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
   TOTAL_RIDDLE_ROUNDS,
+  TOTAL_RHYME_ROUNDS,
   TOTAL_SENTENCE_ROUNDS,
+  TOTAL_STORY_ROUNDS,
+  TOTAL_WORD_ROUNDS,
   buildRiddleRounds,
+  buildRhymeRounds,
   buildSentenceRounds,
+  buildStoryRounds,
+  buildWordRounds,
   isSentenceComplete,
   nextToken,
   sentenceText,
@@ -54,6 +60,59 @@ describe('mundo da leitura: leia e adivinhe', () => {
       expect(round.options.some((option) => option.id === round.riddle.answerId)).toBe(true)
       expect(['o', 'a']).toContain(round.riddle.answerArticle)
       expect(round.speech).toContain(round.riddle.clue)
+    }
+  })
+})
+
+describe('mundo da leitura: rimas divertidas', () => {
+  it('sorteia palavras diferentes e três opções com uma rima certa', () => {
+    const rounds = buildRhymeRounds(TOTAL_RHYME_ROUNDS, seededRandom(47))
+    expect(rounds).toHaveLength(TOTAL_RHYME_ROUNDS)
+    expect(new Set(rounds.map((round) => round.rhyme.id)).size).toBe(TOTAL_RHYME_ROUNDS)
+
+    for (const round of rounds) {
+      expect(round.options).toHaveLength(3)
+      expect(new Set(round.options.map((option) => option.id)).size).toBe(3)
+      expect(new Set(round.options.map((option) => option.label)).size).toBe(3)
+      expect(round.options.some((option) => option.id === round.rhyme.answerId)).toBe(true)
+      expect(round.speech).toContain(round.rhyme.word)
+      expect(round.color).toBe(round.rhyme.color)
+    }
+  })
+})
+
+describe('mundo da leitura: ache a palavra', () => {
+  it('sorteia figuras diferentes e a opção escrita igual à figura', () => {
+    const rounds = buildWordRounds(TOTAL_WORD_ROUNDS, seededRandom(53))
+    expect(rounds).toHaveLength(TOTAL_WORD_ROUNDS)
+    expect(new Set(rounds.map((round) => round.match.id)).size).toBe(TOTAL_WORD_ROUNDS)
+
+    for (const round of rounds) {
+      expect(round.options).toHaveLength(3)
+      expect(new Set(round.options.map((option) => option.id)).size).toBe(3)
+      expect(round.options.some((option) => option.id === round.match.answerId)).toBe(true)
+      const answer = round.options.find((option) => option.id === round.match.answerId)
+      expect(answer.label).toBe(round.match.word)
+      expect(round.speech).not.toContain(round.match.word)
+    }
+  })
+})
+
+describe('mundo da leitura: leia comigo', () => {
+  it('sorteia historinhas diferentes com páginas e pergunta final', () => {
+    const rounds = buildStoryRounds(TOTAL_STORY_ROUNDS, seededRandom(59))
+    expect(rounds).toHaveLength(TOTAL_STORY_ROUNDS)
+    expect(new Set(rounds.map((round) => round.story.id)).size).toBe(TOTAL_STORY_ROUNDS)
+
+    for (const round of rounds) {
+      const { story } = round
+      expect(story.pages.length).toBeGreaterThanOrEqual(3)
+      expect(story.pages.every((page) => page.text.trim().length > 0)).toBe(true)
+      expect(round.speech).toBe(story.pages[0].text)
+      expect(round.options).toHaveLength(3)
+      expect(new Set(round.options.map((option) => option.id)).size).toBe(3)
+      expect(round.options.some((option) => option.id === story.question.answerId)).toBe(true)
+      expect(story.question.text.endsWith('?')).toBe(true)
     }
   })
 })
