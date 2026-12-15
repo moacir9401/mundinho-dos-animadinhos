@@ -1,0 +1,519 @@
+.worlds-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 8%, #fff0b8 0 150px, transparent 151px),
+    radial-gradient(circle at 92% 22%, rgba(189, 231, 255, 0.8) 0 190px, transparent 191px),
+    linear-gradient(180deg, #fff9eb 0%, #fff3dd 60%, #ffefd2 100%);
+}
+
+.worlds-deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.worlds-deco__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.5;
+}
+
+.worlds-deco__blob--1 {
+  width: 280px;
+  height: 280px;
+  left: -100px;
+  top: 30%;
+  background: radial-gradient(circle, rgba(255, 173, 199, 0.5), transparent 70%);
+}
+
+.worlds-deco__blob--2 {
+  width: 340px;
+  height: 340px;
+  right: -130px;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(153, 224, 203, 0.45), transparent 70%);
+}
+
+.worlds-deco__star {
+  position: absolute;
+  font-size: 1.3rem;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.worlds-deco__star--1 {
+  top: 12%;
+  right: 12%;
+}
+
+.worlds-deco__star--2 {
+  bottom: 8%;
+  left: 6%;
+  animation-delay: 1s;
+}
+
+.worlds-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.2vh, 22px);
+  padding-bottom: 12px;
+}
+
+.worlds-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: clamp(2px, 1vh, 10px) 0 clamp(2px, 1vh, 8px);
+}
+
+.worlds-intro__avatar {
+  width: clamp(58px, 9vw, 76px);
+  height: clamp(58px, 9vw, 76px);
+  z-index: 2;
+  margin-right: -12px;
+  border-width: 3px;
+  transform: rotate(-6deg);
+  box-shadow: 0 5px 0 rgba(64, 50, 92, 0.16), var(--shadow-md);
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.worlds-intro__bubble {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid rgba(64, 50, 92, 0.07);
+  border-radius: 24px;
+  border-bottom-left-radius: 6px;
+  padding: clamp(9px, 1.8vw, 14px) clamp(16px, 3vw, 26px);
+  box-shadow: 0 6px 0 rgba(64, 50, 92, 0.08), var(--shadow-sm);
+  text-align: left;
+}
+
+.worlds-intro__bubble h1 {
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.worlds-intro__bubble p {
+  margin-top: 2px;
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Banner das aventuras */
+
+.adventure-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 22px);
+  width: 100%;
+  padding: clamp(14px, 2.4vw, 24px);
+  border-radius: clamp(24px, 3.5vw, 34px);
+  background:
+    radial-gradient(circle at 78% 20%, rgba(255, 255, 255, 0.22) 0 70px, transparent 71px),
+    radial-gradient(circle at 10% 110%, rgba(255, 255, 255, 0.18) 0 120px, transparent 121px),
+    linear-gradient(135deg, var(--world-color), var(--world-dark));
+  border: 4px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 0 rgba(150, 30, 68, 0.28), 0 18px 34px rgba(150, 30, 68, 0.18);
+  color: #fff;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-bounce);
+}
+
+.adventure-banner::before {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -70px;
+  right: 18%;
+}
+
+.adventure-banner:hover {
+  transform: translateY(-3px);
+}
+
+.adventure-banner:active {
+  transform: translateY(2px);
+}
+
+.adventure-banner__art {
+  position: relative;
+  width: clamp(86px, 15vw, 136px);
+  height: clamp(80px, 14vw, 120px);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.adventure-banner__art--photo {
+  width: clamp(112px, 19vw, 178px);
+  height: clamp(78px, 13vw, 112px);
+  border-radius: clamp(14px, 2vw, 20px);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(90, 0, 28, 0.25);
+  overflow: hidden;
+  transform: rotate(-2deg);
+  background: #cdefff;
+}
+
+.adventure-banner__art--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+.adventure-banner__map {
+  font-size: clamp(3.2rem, 8vw, 5.2rem);
+  filter: drop-shadow(0 6px 4px rgba(80, 0, 25, 0.2));
+  animation: bob 3s ease-in-out infinite;
+}
+
+.adventure-banner__friend {
+  position: absolute;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  filter: drop-shadow(0 2px 2px rgba(80, 0, 25, 0.18));
+  animation: float 4s ease-in-out infinite;
+}
+
+.adventure-banner__friend--1 {
+  left: -4%;
+  bottom: 4%;
+}
+
+.adventure-banner__friend--2 {
+  right: -4%;
+  top: 2%;
+  animation-delay: 0.5s;
+}
+
+.adventure-banner__friend--3 {
+  right: 2%;
+  bottom: -2%;
+  animation-delay: 1s;
+}
+
+.adventure-banner__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.adventure-banner__tag {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.25);
+  font-size: clamp(0.6rem, 1.6vw, 0.72rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.adventure-banner__text strong {
+  font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 rgba(100, 0, 30, 0.15);
+}
+
+.adventure-banner__text small {
+  font-size: clamp(0.75rem, 2vw, 0.92rem);
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.adventure-banner__go {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.4em 0.9em;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--world-dark);
+  font-weight: 800;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+  box-shadow: 0 4px 0 rgba(100, 0, 30, 0.18);
+}
+
+/* Lista de mundos */
+
+.worlds-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+
+.worlds-title-row h2 {
+  font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.worlds-title-row__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  color: #b08600;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 1.6vw, 16px);
+}
+
+.world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(6px, 1.2vw, 10px);
+  min-width: 0;
+  min-height: clamp(152px, 19vw, 190px);
+  padding: clamp(10px, 1.6vw, 16px);
+  border-radius: clamp(20px, 2.5vw, 28px);
+  background:
+    radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.85) 0 55px, transparent 56px),
+    var(--world-light);
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 0 rgba(64, 50, 92, 0.1), 0 12px 22px rgba(64, 50, 92, 0.08);
+  text-align: left;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+  overflow: hidden;
+}
+
+.world-card:hover {
+  transform: translateY(-4px) rotate(-0.8deg);
+  box-shadow: 0 10px 0 rgba(64, 50, 92, 0.1), 0 18px 30px rgba(64, 50, 92, 0.12);
+}
+
+.world-card:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+.world-card__blob {
+  position: relative;
+  width: clamp(42px, 6vw, 58px);
+  height: clamp(42px, 6vw, 58px);
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 3px 0 rgba(64, 50, 92, 0.08);
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+}
+
+.world-card__emoji {
+  line-height: 1;
+  filter: drop-shadow(0 2px 1px rgba(64, 50, 92, 0.12));
+}
+
+.world-card__companion {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8rem;
+}
+
+.world-card__companion--art {
+  width: clamp(34px, 5vw, 44px);
+  height: clamp(34px, 5vw, 44px);
+  right: -10px;
+  bottom: -10px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.world-card__companion--art .character-avatar {
+  width: 100%;
+  height: 100%;
+  border-width: 2px;
+  box-shadow: 0 3px 0 rgba(64, 50, 92, 0.14), var(--shadow-sm);
+}
+
+.world-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.world-card__name {
+  font-size: clamp(0.86rem, 1.5vw, 1.05rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.world-card__description {
+  font-size: clamp(0.66rem, 1.1vw, 0.78rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.15;
+}
+
+.world-card__go {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--world-color);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--world-dark);
+}
+
+.world-card__stamp {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe275, var(--yellow));
+  color: #7a5800;
+  font-size: 0.9rem;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 0 #d6a700;
+  animation: star-pop 0.4s var(--ease-bounce);
+}
+
+.world-card.is-completed {
+  border-color: rgba(255, 210, 63, 0.55);
+}
+
+.worlds-note {
+  text-align: center;
+  font-size: clamp(0.7rem, 1.8vw, 0.82rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  opacity: 0.8;
+  padding-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .worlds-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .worlds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .world-card {
+    min-height: 138px;
+    border-radius: 22px;
+    padding: 10px;
+  }
+
+  .world-card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .adventure-banner {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .adventure-banner__text small {
+    display: none;
+  }
+
+  .adventure-banner__go {
+    padding: 0.35em 0.7em;
+  }
+
+  .adventure-banner__go span {
+    display: none;
+  }
+
+  .worlds-intro__bubble p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .world-card {
+    min-height: 130px;
+    padding: 9px;
+  }
+
+  .world-card__blob {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+
+  .adventure-banner__art {
+    width: 94px;
+    height: 76px;
+  }
+
+  .adventure-banner__art--photo {
+    width: 88px;
+    height: 68px;
+  }
+
+  .adventure-banner__map {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 800px) {
+  .world-card {
+    min-height: 202px;
+  }
+}

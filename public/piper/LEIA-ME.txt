@@ -1,0 +1,19 @@
+Mundinho dos Animadinhos - motor da voz Cadu
+
+Esta pasta recebe, a cada `npm run dev` ou `npm run build`, os arquivos do
+sintetizador Piper usados pela voz neural Cadu:
+
+- piper_phonemize.wasm e piper_phonemize.data
+  De @diffusionstudio/piper-wasm 1.0.0 (https://github.com/diffusionstudio/piper-wasm),
+  licença MIT. O projeto é baseado em wide-video/piper-wasm e no Piper de
+  rhasspy/piper (MIT).
+
+- ort-wasm-simd-threaded.wasm e ort-wasm-simd-threaded.js
+  De onnxruntime-web 1.22.0 (https://github.com/microsoft/onnxruntime),
+  licença MIT.
+
+A voz Cadu (pt_BR-cadu-medium) vem de rhasspy/piper-voices, licença MIT; o
+conjunto de dados de voz é CC0. O modelo é baixado apenas quando a família
+ativa a voz, e só depois de um toque em "Baixar voz", na área dos pais.
+
+O texto narrado é sintetizado dentro do aparelho e nunca é enviado a servidores.

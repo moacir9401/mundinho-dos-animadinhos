@@ -1,0 +1,301 @@
+.letters-page {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(155, 93, 229, 0.14) 0 150px, transparent 151px),
+    radial-gradient(circle at 92% 82%, rgba(255, 210, 63, 0.18) 0 180px, transparent 181px),
+    linear-gradient(180deg, #fdfbff 0%, #f7f0ff 55%, #fff9ea 100%);
+}
+
+.letter-stage {
+  justify-content: center;
+  gap: clamp(8px, 1.6vh, 14px);
+}
+
+.letter-stage__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.5vw, 14px);
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.letter-arrow {
+  width: clamp(46px, 7vw, 60px);
+  height: clamp(46px, 7vw, 60px);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 rgba(64, 50, 92, 0.14), var(--shadow-sm);
+  color: var(--purple-deep);
+  transition: transform 0.16s var(--ease-bounce);
+}
+
+.letter-arrow:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.letter-arrow:active {
+  transform: translateY(2px);
+}
+
+.letter-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+  min-height: clamp(220px, 36vh, 330px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: clamp(14px, 3vw, 24px);
+  border-radius: clamp(26px, 4vw, 38px);
+  background:
+    radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--letter-accent) 22%, white) 0 70px, transparent 71px),
+    radial-gradient(circle at 12% 92%, color-mix(in srgb, var(--letter-accent) 16%, white) 0 85px, transparent 86px),
+    var(--paper);
+  border: 4px solid #fff;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--letter-accent) 55%, #6b5b8a), var(--shadow-md);
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-bounce);
+}
+
+.letter-card:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+}
+
+.letter-card:active {
+  transform: translateY(2px);
+}
+
+.letter-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--letter-accent) 24%, white);
+  font-size: clamp(0.58rem, 1.4vw, 0.7rem);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.letter-card__deco {
+  position: absolute;
+  color: var(--letter-accent);
+  opacity: 0.55;
+  font-size: 1.1rem;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.letter-card__deco--1 {
+  top: 18%;
+  right: 12%;
+}
+
+.letter-card__deco--2 {
+  bottom: 20%;
+  left: 10%;
+  animation-delay: 1.2s;
+}
+
+.letter-card__letters {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(4px, 1.5vw, 10px);
+  line-height: 0.8;
+}
+
+.letter-card__upper {
+  font-size: clamp(5.2rem, 17vw, 8.2rem);
+  font-weight: 800;
+  color: var(--ink);
+  text-shadow: 0 5px 0 color-mix(in srgb, var(--letter-accent) 45%, white);
+  letter-spacing: -0.04em;
+}
+
+.letter-card__lower {
+  font-size: clamp(2.8rem, 9vw, 4.4rem);
+  font-weight: 800;
+  color: color-mix(in srgb, var(--letter-accent) 68%, #40325c);
+}
+
+.letter-card__word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--letter-accent) 16%, white);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  max-width: 100%;
+}
+
+.letter-card__emoji {
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  line-height: 1;
+}
+
+.letter-card__word-text {
+  font-size: clamp(0.92rem, 2.6vw, 1.2rem);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.letter-card__speak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: clamp(0.6rem, 1.6vw, 0.72rem);
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.letter-strip {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 6px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.letter-chip {
+  min-width: 34px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(64, 50, 92, 0.08);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition: transform 0.15s var(--ease-bounce), background 0.15s ease;
+}
+
+.letter-chip.is-active {
+  background: color-mix(in srgb, var(--chip-accent) 30%, white);
+  border-color: var(--chip-accent);
+  color: var(--ink);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--chip-accent) 50%, #fff);
+}
+
+.letter-play {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.letter-clue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-self: center;
+  max-width: 94%;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--clue-color) 16%, white);
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.letter-clue__emoji {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1;
+}
+
+.letter-clue__letter {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--clue-color) 70%, #40325c);
+}
+
+.letter-clue__word {
+  font-size: clamp(0.88rem, 2.3vw, 1.05rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.letter-clue__hint {
+  font-size: clamp(0.65rem, 1.7vw, 0.78rem);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.letter-option {
+  padding-top: 10px;
+}
+
+.letter-option__letter {
+  display: block;
+  font-size: clamp(3.2rem, 12vw, 5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: color-mix(in srgb, var(--letter-color) 72%, #40325c);
+  text-shadow: 0 4px 0 color-mix(in srgb, var(--letter-color) 25%, white);
+}
+
+@media (max-width: 480px) {
+  .letter-stage__row {
+    gap: 4px;
+  }
+
+  .letter-card {
+    min-height: 210px;
+    padding: 12px 8px;
+    border-radius: 26px;
+  }
+
+  .letter-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .letter-arrow svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .letter-strip {
+    padding: 4px 2px;
+  }
+
+  .letter-chip {
+    min-width: 30px;
+    height: 34px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .letter-card {
+    min-height: 200px;
+  }
+
+  .letter-card__upper {
+    font-size: clamp(4rem, 13vw, 6rem);
+  }
+
+  .letter-stage {
+    gap: 6px;
+  }
+}

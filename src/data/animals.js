@@ -1,0 +1,129 @@
+/**
+ * Arquivos oficiais de som podem ser adicionados em:
+ *   src/assets/sounds/animals/<id>.mp3
+ * e ligados aqui em `soundFile` (import estático ou URL).
+ * Sem arquivo, o app fala a onomatopeia com a voz do dispositivo.
+ */
+export const ANIMALS = [
+  {
+    id: 'cachorro',
+    name: 'Cachorro',
+    emoji: '🐶',
+    sound: 'Au au!',
+    soundFile: null,
+    color: '#ffb703',
+    light: '#fff4d6',
+    fact: 'O cachorro é um grande amigo e adora passear.',
+  },
+  {
+    id: 'gato',
+    name: 'Gato',
+    emoji: '🐱',
+    sound: 'Miau!',
+    soundFile: null,
+    color: '#ff8c42',
+    light: '#fff0e3',
+    fact: 'O gato dorme bastante e gosta de lugares quentinhos.',
+  },
+  {
+    id: 'leao',
+    name: 'Leão',
+    emoji: '🦁',
+    sound: 'Roarrr!',
+    soundFile: null,
+    color: '#e8a317',
+    light: '#fff6da',
+    fact: 'O leão tem uma juba bem grande e vive em família.',
+  },
+  {
+    id: 'elefante',
+    name: 'Elefante',
+    emoji: '🐘',
+    sound: 'Fuuuum!',
+    soundFile: null,
+    color: '#8e9aaf',
+    light: '#eef1f6',
+    fact: 'O elefante usa a tromba para beber água e pegar comida.',
+  },
+  {
+    id: 'macaco',
+    name: 'Macaco',
+    emoji: '🐵',
+    sound: 'Uhu uhu uh!',
+    soundFile: null,
+    color: '#b07d48',
+    light: '#f8ecdd',
+    fact: 'O macaco adora pular de galho em galho.',
+  },
+  {
+    id: 'vaca',
+    name: 'Vaca',
+    emoji: '🐮',
+    sound: 'Muuuu!',
+    soundFile: null,
+    color: '#7fb069',
+    light: '#eef8e9',
+    fact: 'A vaca nos dá o leite, que é usado em muitas comidas.',
+  },
+  {
+    id: 'pato',
+    name: 'Pato',
+    emoji: '🦆',
+    sound: 'Quá quá!',
+    soundFile: null,
+    color: '#f2b705',
+    light: '#fff8dc',
+    fact: 'O pato tem penas especiais que não ficam molhadas.',
+  },
+  {
+    id: 'sapo',
+    name: 'Sapo',
+    emoji: '🐸',
+    sound: 'Croac!',
+    soundFile: null,
+    color: '#4caf50',
+    light: '#e8f7e9',
+    fact: 'O sapo consegue pular bem longe com as patas de trás.',
+  },
+  {
+    id: 'cavalo',
+    name: 'Cavalo',
+    emoji: '🐴',
+    sound: 'Iiiiih!',
+    soundFile: null,
+    color: '#b56576',
+    light: '#fbeaee',
+    fact: 'O cavalo consegue dormir em pé.',
+  },
+  {
+    id: 'galinha',
+    name: 'Galinha',
+    emoji: '🐔',
+    sound: 'Cocoricó!',
+    soundFile: null,
+    color: '#e56b6f',
+    light: '#fee9ea',
+    fact: 'A galinha põe ovos e passa o dia ciscando o chão.',
+  },
+]
+
+export const ANIMALS_BY_ID = Object.fromEntries(ANIMALS.map((animal) => [animal.id, animal]))
+
+/**
+ * Sons opcionais: coloque arquivos em src/assets/sounds/animals/<id>.mp3
+ * (também aceita .ogg, .wav ou .m4a). Sem arquivo, o app usa a voz do
+ * dispositivo para falar a onomatopeia — sem quebrar a experiência.
+ */
+const animalSoundModules = import.meta.glob('../assets/sounds/animals/*.{mp3,ogg,wav,m4a}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+export function getAnimalSound(id) {
+  const entry = Object.entries(animalSoundModules).find(([path]) => {
+    const file = path.split('/').pop() ?? ''
+    return file.replace(/\.(mp3|ogg|wav|m4a)$/i, '') === id
+  })
+  return entry?.[1] ?? null
+}

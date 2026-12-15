@@ -1,0 +1,25 @@
+node_modules
+dist
+dist-portable
+dist-ssr
+dist.zip
+*.local
+public/piper/*.data
+public/piper/*.wasm
+public/piper/ort-wasm-simd-threaded.js
+.DS_Store
+.env
+.env.*
+coverage
+.vercel
+
+# Android e assinatura do APK
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/keystore/
+*.jks
+*.keystore

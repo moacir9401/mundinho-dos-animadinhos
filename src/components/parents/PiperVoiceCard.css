@@ -1,0 +1,251 @@
+/* ============================ VOZ NEURAL CADU ============================ */
+
+.piper-card {
+  margin-top: 9px;
+  padding: 10px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(46, 196, 166, 0.14) 0 90px, transparent 91px),
+    linear-gradient(135deg, #f4f8ff 0%, #f1fcf8 100%);
+  border: 2px solid rgba(58, 134, 255, 0.16);
+  box-shadow: 0 3px 0 rgba(58, 134, 255, 0.07);
+}
+
+.piper-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.piper-card__icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #5d9dff, #2ec4a6);
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(33, 103, 214, 0.22);
+}
+
+.piper-card__intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.piper-card__intro h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.piper-card__tag {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(58, 134, 255, 0.12);
+  color: var(--blue-deep);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.piper-card__intro p {
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.piper-card__in-use {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: #e3fbf1;
+  color: var(--green-deep);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.piper-card__body {
+  margin-top: 7px;
+}
+
+.piper-card__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.piper-card__message svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--blue-deep);
+}
+
+.piper-card__message.is-error {
+  color: #a3203c;
+}
+
+.piper-card__message.is-error svg {
+  color: #ef476f;
+}
+
+.piper-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.piper-card__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 7px;
+  color: var(--ink-faint);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.piper-card__privacy svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--green-deep);
+}
+
+.piper-card__progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.piper-card__progress-label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.piper-card__bar {
+  height: 12px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgba(64, 50, 92, 0.1);
+  box-shadow: inset 0 2px 3px rgba(64, 50, 92, 0.12);
+}
+
+.piper-card__bar span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5d9dff, #2ec4a6);
+  transition: width 0.25s ease;
+}
+
+.piper-card__spin {
+  animation: piper-spin 1s linear infinite;
+}
+
+@keyframes piper-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.piper-card__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.piper-card__remove:hover {
+  background: #fff0f3;
+  color: #a3203c;
+}
+
+.piper-card__confirm {
+  margin-top: 9px;
+  padding: 9px;
+  border-radius: 13px;
+  background: #fff;
+  border: 2px dashed rgba(239, 71, 111, 0.35);
+}
+
+.piper-card__confirm p {
+  color: #a3203c;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.piper-card__confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.piper-card__danger {
+  --btn-bg: #ef476f;
+  --btn-fg: #fff;
+  --btn-edge: #b5204a;
+}
+
+@media (max-width: 480px) {
+  .piper-card__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .piper-card__actions .btn {
+    width: 100%;
+  }
+
+  .piper-card__remove {
+    justify-content: center;
+  }
+
+  .piper-card__confirm-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piper-card__spin {
+    animation: none;
+  }
+
+  .piper-card__bar span {
+    transition: none;
+  }
+}

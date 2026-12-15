@@ -1,0 +1,462 @@
+/* ============================ MENU DE LEITURA ============================ */
+
+.reading-page {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(17, 138, 178, 0.14) 0 170px, transparent 171px),
+    radial-gradient(circle at 90% 86%, rgba(255, 210, 63, 0.2) 0 190px, transparent 191px),
+    linear-gradient(180deg, #fdfeff 0%, #f1fbfd 48%, #fff9ea 100%);
+}
+
+.reading-menu {
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 26px);
+}
+
+.reading-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 24px);
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.reading-menu__card {
+  --reading-card: #118ab2;
+  --reading-card-dark: #0b6482;
+  --reading-card-light: #e0f7ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vh, 14px);
+  min-width: 0;
+  min-height: clamp(190px, 32vh, 280px);
+  padding: clamp(16px, 2.6vw, 26px);
+  border-radius: clamp(26px, 3.6vw, 38px);
+  background:
+    radial-gradient(circle at 84% 10%, rgba(255, 255, 255, 0.9) 0 58px, transparent 59px),
+    radial-gradient(circle at 8% 94%, rgba(255, 255, 255, 0.55) 0 70px, transparent 71px),
+    var(--reading-card-light);
+  border: 4px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 9px 0 var(--reading-card-dark), var(--shadow-md);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+}
+
+.reading-menu__card--build {
+  --reading-card: #ff8c42;
+  --reading-card-dark: #c75f18;
+  --reading-card-light: #ffecdc;
+}
+
+.reading-menu__card:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+}
+
+.reading-menu__card:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow: 0 3px 0 var(--reading-card-dark);
+}
+
+.reading-menu__icon {
+  width: clamp(68px, 12vw, 92px);
+  height: clamp(68px, 12vw, 92px);
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 rgba(64, 50, 92, 0.1);
+  color: color-mix(in srgb, var(--reading-card) 76%, #40325c);
+}
+
+.reading-menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reading-menu__text strong {
+  font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.reading-menu__text small {
+  font-size: clamp(0.76rem, 1.8vw, 0.95rem);
+  line-height: 1.25;
+  color: var(--ink-soft);
+  font-weight: 600;
+  max-width: 30ch;
+}
+
+.reading-menu__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--reading-card);
+  color: #fff;
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--reading-card-dark);
+}
+
+.reading-menu__note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  align-self: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(64, 50, 92, 0.07);
+  color: var(--ink-soft);
+  font-size: clamp(0.72rem, 1.7vw, 0.86rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================== MONTAR A FRASE ============================== */
+
+.reading-game {
+  justify-content: center;
+  gap: clamp(9px, 1.8vh, 18px);
+}
+
+.sentence-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.4vh, 14px);
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.4vw, 24px) clamp(14px, 3vw, 30px);
+  border-radius: clamp(24px, 3.4vw, 34px);
+  background:
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--sentence-accent) 18%, white) 0 78px, transparent 79px),
+    var(--paper);
+  border: 4px solid #fff;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--sentence-accent) 48%, #6b5b8a), var(--shadow-md);
+}
+
+.sentence-board__scene {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(64, 50, 92, 0.12));
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.sentence-board__slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+  width: 100%;
+  min-height: clamp(58px, 8vh, 76px);
+}
+
+.sentence-slot {
+  min-width: clamp(72px, 9vw, 96px);
+  min-height: clamp(48px, 7vh, 62px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px clamp(10px, 1.6vw, 16px);
+  border-radius: 16px;
+  border: 3px dashed rgba(64, 50, 92, 0.18);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.sentence-slot.is-filled {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--sentence-accent) 55%, white);
+  background: color-mix(in srgb, var(--sentence-accent) 13%, white);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sentence-accent) 34%, white);
+  animation: pop-in 0.3s var(--ease-bounce);
+}
+
+.sentence-slot__blank {
+  width: clamp(22px, 3vw, 34px);
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(64, 50, 92, 0.2);
+}
+
+.sentence-board__listen,
+.riddle-card__listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 2px solid rgba(64, 50, 92, 0.1);
+  color: var(--blue-deep);
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(64, 50, 92, 0.1);
+  transition: transform 0.15s var(--ease-bounce);
+}
+
+.sentence-board__listen:hover,
+.riddle-card__listen:hover {
+  transform: translateY(-2px);
+}
+
+.sentence-board__listen:active,
+.riddle-card__listen:active {
+  transform: translateY(2px);
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.3vw, 13px);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2px;
+}
+
+.word-chip {
+  min-height: clamp(50px, 7vh, 62px);
+  padding: 8px clamp(16px, 2.2vw, 26px);
+  border-radius: 16px;
+  background: var(--paper);
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 rgba(64, 50, 92, 0.16), var(--shadow-sm);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    transform 0.15s var(--ease-bounce),
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+.word-chip:hover {
+  transform: translateY(-3px) rotate(-0.8deg);
+}
+
+.word-chip:active {
+  transform: translateY(2px);
+}
+
+.word-chip.is-used {
+  opacity: 0.28;
+  transform: scale(0.94);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.word-chip.is-wrong {
+  background: #fff3f6;
+  border-color: #ffb3c6;
+  animation: shake-soft 0.5s ease;
+}
+
+.word-chip.is-hint {
+  background: #fff9da;
+  border-color: var(--yellow);
+  box-shadow: 0 5px 0 var(--yellow-deep), 0 0 0 8px rgba(255, 210, 63, 0.22);
+  animation: glow-hint 0.9s ease-in-out infinite;
+}
+
+/* =========================== LER E ADIVINHAR ============================= */
+
+.riddle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.1vh, 10px);
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.4vw, 24px) clamp(16px, 3.4vw, 34px);
+  border-radius: clamp(24px, 3.4vw, 34px);
+  background:
+    radial-gradient(circle at 94% 4%, color-mix(in srgb, var(--riddle-accent) 16%, white) 0 90px, transparent 91px),
+    var(--paper);
+  border: 4px solid #fff;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--riddle-accent) 48%, #6b5b8a), var(--shadow-md);
+  text-align: center;
+}
+
+.riddle-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--riddle-accent) 18%, white);
+  color: color-mix(in srgb, var(--riddle-accent) 65%, #40325c);
+  font-size: clamp(0.62rem, 1.5vw, 0.76rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.riddle-card__clue {
+  max-width: 46ch;
+  font-size: clamp(1.3rem, 3.1vw, 2rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.riddle-card__question {
+  font-size: clamp(0.92rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.reading-options {
+  max-width: 900px;
+}
+
+.reading-option {
+  min-height: clamp(118px, 19vh, 176px);
+  background:
+    radial-gradient(circle at 86% 8%, color-mix(in srgb, var(--reading-accent) 12%, white) 0 44px, transparent 45px),
+    var(--paper);
+}
+
+.reading-option__emoji {
+  font-size: clamp(2.8rem, 8.5vw, 4.4rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(64, 50, 92, 0.12));
+}
+
+.reading-option .option-tile__label {
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  letter-spacing: 0.01em;
+}
+
+/* ============================== RESPONSIVO ============================== */
+
+@media (max-width: 640px) {
+  .reading-menu__grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reading-menu__card {
+    min-height: 150px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 14px;
+  }
+
+  .reading-menu__icon {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 auto;
+    border-radius: 20px;
+  }
+
+  .reading-menu__text {
+    flex: 1;
+  }
+
+  .reading-menu__go {
+    align-self: center;
+  }
+
+  .reading-menu__text small {
+    max-width: 24ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .sentence-board {
+    padding: 12px 10px;
+  }
+
+  .sentence-slot {
+    min-width: 60px;
+    min-height: 42px;
+    padding: 3px 8px;
+    font-size: 0.98rem;
+  }
+
+  .word-chip {
+    min-height: 46px;
+    padding: 6px 13px;
+    font-size: 1rem;
+  }
+
+  .reading-options {
+    gap: 8px;
+  }
+
+  .reading-option {
+    min-height: 104px;
+    padding: 7px;
+  }
+
+  .reading-option .option-tile__label {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .reading-menu {
+    gap: 10px;
+  }
+
+  .reading-menu__card {
+    min-height: 160px;
+    padding: 12px;
+  }
+
+  .sentence-board {
+    padding: 10px 14px;
+  }
+
+  .sentence-board__scene {
+    font-size: 2.2rem;
+  }
+
+  .sentence-slot {
+    min-height: 42px;
+  }
+
+  .word-chip {
+    min-height: 44px;
+  }
+
+  .riddle-card {
+    padding: 10px 16px;
+  }
+
+  .riddle-card__clue {
+    font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  }
+
+  .reading-option {
+    min-height: 108px;
+  }
+}

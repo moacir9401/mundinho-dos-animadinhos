@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Mundinho.Base" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mundinho_background</item>
+        <item name="android:colorAccent">@color/mundinho_yellow</item>
+        <item name="android:statusBarColor">@color/mundinho_yellow</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Mundinho" parent="Theme.Mundinho.Base">
+        <item name="android:navigationBarColor">#1B1B1B</item>
+    </style>
+</resources>

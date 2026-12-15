@@ -1,0 +1,58 @@
+export const SHAPES = [
+  {
+    id: 'circulo',
+    name: 'Círculo',
+    article: 'o',
+    emoji: '⚪',
+    color: '#3a86ff',
+    light: '#e2edff',
+    description: 'redondinho, sem cantos',
+  },
+  {
+    id: 'quadrado',
+    name: 'Quadrado',
+    article: 'o',
+    emoji: '🟧',
+    color: '#ff8c42',
+    light: '#ffead9',
+    description: 'tem quatro lados iguais',
+  },
+  {
+    id: 'triangulo',
+    name: 'Triângulo',
+    article: 'o',
+    emoji: '🔺',
+    color: '#ef476f',
+    light: '#ffe1e8',
+    description: 'tem três lados',
+  },
+  {
+    id: 'retangulo',
+    name: 'Retângulo',
+    article: 'o',
+    emoji: '🟨',
+    color: '#ffc300',
+    light: '#fff6d6',
+    description: 'parece um quadrado comprido',
+  },
+  {
+    id: 'estrela',
+    name: 'Estrela',
+    article: 'a',
+    emoji: '⭐',
+    color: '#f4a261',
+    light: '#fff2e0',
+    description: 'tem cinco pontinhas',
+  },
+  {
+    id: 'coracao',
+    name: 'Coração',
+    article: 'o',
+    emoji: '❤️',
+    color: '#e63946',
+    light: '#ffe3e5',
+    description: 'significa amor e carinho',
+  },
+]
+
+export const SHAPES_BY_ID = Object.fromEntries(SHAPES.map((shape) => [shape.id, shape]))
