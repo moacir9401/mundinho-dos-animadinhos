@@ -11,6 +11,13 @@ import './Animals.css'
 
 const INSTRUCTION = 'Toque em um animal para ouvir o nome, o som e uma curiosidade!'
 
+// Agrupar animais por categoria
+const categories = [
+  { id: 'fazenda', label: 'Fazenda', emoji: '🚜' },
+  { id: 'zoologico', label: 'Zoológico', emoji: '🦁' },
+  { id: 'aquatico', label: 'Aquático', emoji: '🐠' },
+]
+
 function playAnimal(animal) {
   audioService.stopSpeech()
   audioService.stopAudioFile()
@@ -68,6 +75,23 @@ export default function Animals() {
     [],
   )
 
+  // Obter animais de uma categoria
+  const getAnimalsByCategory = (categoryId) => {
+    return ANIMALS.filter((animal) => animal.category === categoryId)
+  }
+
+  const categoryOrder = ['fazenda', 'zoologico', 'aquatico']
+
+  const getVisibleCategories = () => {
+    // Retorna apenas categorias que têm animais descobertos ou todos se nada descoberto
+    if (discovered.length === 0) return categoryOrder
+    const discoveredCategories = ANIMALS.filter((animal) => discovered.includes(animal.id)).reduce((acc, animal) => {
+      acc.add(animal.category)
+      return acc
+    }, new Set())
+    return categoryOrder.filter((cat) => discoveredCategories.has(cat) || discovered.length === 0)
+  }
+
   const openAnimal = (animal) => {
     audioService.playSfx('tap')
     setActiveId(animal.id)
@@ -115,6 +139,18 @@ export default function Animals() {
     else audioService.speak(INSTRUCTION)
   }
 
+  const categoryColors = {
+    fazenda: '#7fb069',
+    zoologico: '#e8a317',
+    aquatico: '#00d2ff',
+  }
+
+  const categoryLabels = {
+    fazenda: 'Fazenda 🚜',
+    zoologico: 'Zoológico 🦁',
+    aquatico: 'Aquático 🐠',
+  }
+
   return (
     <div className="game-page animals-page" style={{ '--world-light': '#defaf4' }}>
       <TopBar title="Mundo dos Animais" emoji="🐾" backTo="/mundos" />
@@ -144,28 +180,48 @@ export default function Animals() {
           ) : null}
 
           <div className="animals-grid">
-            {ANIMALS.map((animal) => {
-              const known = discovered.includes(animal.id)
+            {categoryOrder.map((categoryId) => {
+              const categoryAnimals = getAnimalsByCategory(categoryId)
+              if (categoryAnimals.length === 0) return null
+
+              const hasDiscovered = discovered.length > 0
+                ? discovered.some((id) => categoryAnimals.some((a) => a.id === id))
+                : true // Show all if nothing discovered yet
+
               return (
-                <button
-                  key={animal.id}
-                  type="button"
-                  className={`animal-card ${known ? 'is-known' : ''}`.trim()}
-                  style={{ '--animal-color': animal.color, '--animal-light': animal.light }}
-                  onClick={() => openAnimal(animal)}
-                  aria-label={`Conhecer ${animal.name}`}
-                >
-                  <span className="animal-card__emoji" aria-hidden="true">
-                    {animal.emoji}
+                <div key={categoryId} className="animals-category">
+                  <span className="animals-category__label" style={{ color: categoryColors[categoryId] }}>
+                    {categoryLabels[categoryId]}
                   </span>
-                  <span className="animal-card__name">{animal.name}</span>
-                  <span className="animal-card__sound">{animal.sound}</span>
-                  {known ? (
-                    <span className="animal-card__known" aria-label="Já conhecido">
-                      ★
-                    </span>
-                  ) : null}
-                </button>
+                  <div className="animals-category__grid">
+                    {categoryAnimals.map((animal) => {
+                      const known = discovered.includes(animal.id)
+                      // Show only if discovered or if nothing discovered yet
+                      if (!hasDiscovered && !known) return null
+                      return (
+                        <button
+                          key={animal.id}
+                          type="button"
+                          className={`animal-card ${known ? 'is-known' : ''}`.trim()}
+                          style={{ '--animal-color': animal.color, '--animal-light': animal.light }}
+                          onClick={() => openAnimal(animal)}
+                          aria-label={`Conhecer ${animal.name}`}
+                        >
+                          <span className="animal-card__emoji" aria-hidden="true">
+                            {animal.emoji}
+                          </span>
+                          <span className="animal-card__name">{animal.name}</span>
+                          <span className="animal-card__sound">{animal.sound}</span>
+                          {known ? (
+                            <span className="animal-card__known" aria-label="Já conhecido">
+                              ★
+                            </span>
+                          ) : null}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               )
             })}
           </div>
