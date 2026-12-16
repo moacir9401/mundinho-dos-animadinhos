@@ -2,7 +2,7 @@
    Estratégia: navegação em rede-primeiro; arquivos estáticos em cache-primeiro
    com atualização em segundo plano. Assim o app abre offline após a primeira visita. */
 
-const CACHE_NAME = 'mundinho-dos-animadinhos-v5'
+const CACHE_NAME = 'mundinho-dos-animadinhos-v6'
 const CORE_ASSETS = [
   './',
   './index.html',
