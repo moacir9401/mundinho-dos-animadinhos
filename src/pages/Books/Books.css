@@ -1,0 +1,313 @@
+.books-page {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 183, 3, 0.18) 0 170px, transparent 171px),
+    radial-gradient(circle at 88% 85%, rgba(91, 110, 225, 0.16) 0 190px, transparent 191px),
+    linear-gradient(180deg, #fffef9 0%, #fff8e8 48%, #f3f5ff 100%);
+}
+
+.books-menu {
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 26px);
+}
+
+.books-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.books-menu__card {
+  --book-accent: #5b6ee1;
+  --book-light: #e7eaff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vh, 12px);
+  min-height: clamp(190px, 28vh, 260px);
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: clamp(24px, 3vw, 34px);
+  background:
+    radial-gradient(circle at 84% 10%, rgba(255, 255, 255, 0.9) 0 60px, transparent 61px),
+    var(--book-light);
+  border: 4px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 9px 0 color-mix(in srgb, var(--book-accent) 65%, #40325c), var(--shadow-md);
+  text-align: center;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+}
+
+.books-menu__card:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+}
+
+.books-menu__card:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--book-accent) 65%, #40325c);
+}
+
+.books-menu__cover {
+  font-size: clamp(3.2rem, 7vw, 4.8rem);
+  line-height: 1;
+  filter: drop-shadow(0 5px 4px rgba(64, 50, 92, 0.14));
+  animation: bob 3.4s ease-in-out infinite;
+}
+
+.books-menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.books-menu__text strong {
+  font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.books-menu__text small {
+  font-size: clamp(0.74rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+}
+
+.books-menu__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--book-accent);
+  color: #fff;
+  font-size: clamp(0.8rem, 1.7vw, 0.95rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--book-accent) 65%, #40325c);
+}
+
+.books-menu__note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  align-self: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(64, 50, 92, 0.07);
+  color: var(--ink-soft);
+  font-size: clamp(0.72rem, 1.7vw, 0.86rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.books-reader {
+  justify-content: center;
+  gap: clamp(9px, 1.8vh, 18px);
+}
+
+.book-page__scene {
+  font-size: clamp(3.4rem, 9vw, 5.6rem);
+  line-height: 1.1;
+  filter: drop-shadow(0 5px 4px rgba(64, 50, 92, 0.14));
+  animation: bob 3.4s ease-in-out infinite;
+  text-align: center;
+}
+
+.book-page__prompt {
+  max-width: 36ch;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--reading-accent) 14%, white);
+  color: color-mix(in srgb, var(--reading-accent) 70%, #40325c);
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Shared panel styles (safe fallback if reading styles are not loaded) */
+.books-page .reading-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.1vh, 12px);
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.4vw, 24px) clamp(16px, 3.4vw, 34px);
+  border-radius: clamp(24px, 3.4vw, 34px);
+  background:
+    radial-gradient(circle at 94% 4%, color-mix(in srgb, var(--reading-accent, #5b6ee1) 16%, white) 0 90px, transparent 91px),
+    var(--paper);
+  border: 4px solid #fff;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--reading-accent, #5b6ee1) 48%, #6b5b8a), var(--shadow-md);
+  text-align: center;
+}
+
+.books-page .reading-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--reading-accent, #5b6ee1) 18%, white);
+  color: color-mix(in srgb, var(--reading-accent, #5b6ee1) 65%, #40325c);
+  font-size: clamp(0.62rem, 1.5vw, 0.76rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.books-page .story-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.books-page .story-card__title {
+  color: var(--ink-soft);
+  font-size: clamp(0.86rem, 1.9vw, 1.05rem);
+  font-weight: 800;
+}
+
+.books-page .story-card__text {
+  max-width: 42ch;
+  font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.books-page .story-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.books-page .story-card__listen,
+.books-page .story-question__listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 2px solid rgba(64, 50, 92, 0.1);
+  color: var(--blue-deep);
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(64, 50, 92, 0.1);
+}
+
+.books-page .story-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--reading-accent, #5b6ee1) 10%, white);
+  border: 2px solid color-mix(in srgb, var(--reading-accent, #5b6ee1) 28%, white);
+  color: color-mix(in srgb, var(--reading-accent, #5b6ee1) 72%, #40325c);
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--reading-accent, #5b6ee1) 20%, white);
+}
+
+.books-page .story-page-btn--next {
+  background: var(--reading-accent, #5b6ee1);
+  border-color: var(--reading-accent, #5b6ee1);
+  color: #fff;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--reading-accent, #5b6ee1) 65%, #40325c);
+}
+
+.books-page .story-question__text {
+  max-width: 44ch;
+  font-size: clamp(1.3rem, 3vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.books-page .reading-options {
+  max-width: 900px;
+}
+
+.books-page .reading-option {
+  min-height: clamp(118px, 19vh, 176px);
+  background:
+    radial-gradient(circle at 86% 8%, color-mix(in srgb, var(--reading-accent, #5b6ee1) 12%, white) 0 44px, transparent 45px),
+    var(--paper);
+}
+
+.books-page .reading-option__emoji {
+  font-size: clamp(2.8rem, 8.5vw, 4.4rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(64, 50, 92, 0.12));
+}
+
+@media (max-width: 860px) {
+  .books-menu__grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .books-menu__card {
+    min-height: 150px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .books-menu__cover {
+    font-size: 3.2rem;
+    flex: 0 0 auto;
+  }
+
+  .books-menu__text {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .books-menu__card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas: 'cover text' 'go text';
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 6px;
+    min-height: 132px;
+  }
+
+  .books-menu__cover { grid-area: cover; }
+  .books-menu__text { grid-area: text; }
+  .books-menu__go { grid-area: go; justify-self: start; padding: 4px 11px; }
+
+  .book-page__scene { font-size: 3rem; }
+  .books-page .story-card__text { font-size: clamp(1.2rem, 5.2vw, 1.5rem); }
+}
+
+@media (max-height: 700px) {
+  .books-menu__card { min-height: 140px; padding: 12px; }
+  .book-page__scene { font-size: 2.8rem; }
+}

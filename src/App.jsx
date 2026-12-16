@@ -10,6 +10,7 @@ import Colors from './pages/Colors/Colors.jsx'
 import Numbers from './pages/Numbers/Numbers.jsx'
 import Letters from './pages/Letters/Letters.jsx'
 import Reading from './pages/Reading/Reading.jsx'
+import Books from './pages/Books/Books.jsx'
 import Animals from './pages/Animals/Animals.jsx'
 import Shapes from './pages/Shapes/Shapes.jsx'
 import Memory from './pages/Memory/Memory.jsx'
@@ -65,6 +66,7 @@ export default function App() {
             <Route path="/numeros" element={<Numbers />} />
             <Route path="/letras" element={<Letters />} />
             <Route path="/leitura" element={<Reading />} />
+            <Route path="/livros" element={<Books />} />
             <Route path="/animais" element={<Animals />} />
             <Route path="/formas" element={<Shapes />} />
             <Route path="/memoria" element={<Memory />} />

@@ -39,7 +39,7 @@ export const CHARACTERS = [
     emoji: '🦉',
     color: '#9b5de5',
     light: '#f0e5ff',
-    worldIds: ['letras', 'numeros', 'leitura'],
+    worldIds: ['letras', 'numeros', 'leitura', 'livros'],
     greeting: 'Eu sou a Corujinha! Vamos ler, escrever e aprender juntos?',
   },
   {
