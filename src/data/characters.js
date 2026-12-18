@@ -19,7 +19,7 @@ export const CHARACTERS = [
     emoji: '🦕',
     color: '#2ec4a6',
     light: '#defaf4',
-    worldIds: ['aventuras'],
+    worldIds: ['aventuras', 'amizade'],
     greeting: 'Eu sou o Dino! Vamos viver uma aventura juntos?',
   },
   {
@@ -29,7 +29,7 @@ export const CHARACTERS = [
     emoji: '🐰',
     color: '#ff7ac6',
     light: '#ffe5f5',
-    worldIds: ['pintura', 'cores'],
+    worldIds: ['pintura', 'cores', 'dedinhos'],
     greeting: 'Sou a Coelhinha! Vamos pintar e descobrir cores?',
   },
   {
@@ -39,7 +39,7 @@ export const CHARACTERS = [
     emoji: '🦉',
     color: '#9b5de5',
     light: '#f0e5ff',
-    worldIds: ['letras', 'numeros', 'leitura', 'livros'],
+    worldIds: ['letras', 'numeros', 'leitura', 'livros', 'concentracao', 'nomes', 'rotina'],
     greeting: 'Eu sou a Corujinha! Vamos ler, escrever e aprender juntos?',
   },
   {
@@ -49,7 +49,7 @@ export const CHARACTERS = [
     emoji: '🐶',
     color: '#ff8c42',
     light: '#ffecdc',
-    worldIds: ['memoria'],
+    worldIds: ['memoria', 'corpo'],
     greeting: 'Au au! Eu sou o Cachorrinho. Vamos achar os pares?',
   },
   {
@@ -59,7 +59,7 @@ export const CHARACTERS = [
     emoji: '🐤',
     color: '#ffb703',
     light: '#fff5d6',
-    worldIds: ['musica'],
+    worldIds: ['musica', 'desfralde'],
     greeting: 'Piu piu! Sou o Pintinho. Vamos fazer música?',
   },
   {
@@ -69,7 +69,7 @@ export const CHARACTERS = [
     emoji: '🐨',
     color: '#6aa84f',
     light: '#eefbe3',
-    worldIds: ['animais'],
+    worldIds: ['animais', 'paciencia', 'calma'],
     greeting: 'Oi! Sou o Coala. Vamos ouvir os sons dos bichinhos?',
   },
   {

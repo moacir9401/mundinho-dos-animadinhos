@@ -243,4 +243,20 @@ describe('conquistas', () => {
     const ids = BADGES.map((badge) => badge.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
+
+  it('entrega uma medalha para cada mundo novo de habilidades', () => {
+    const pairs = [
+      ['corpo', 'corpo-esperto'],
+      ['nomes', 'mestre-dos-nomes'],
+      ['dedinhos', 'dedinhos-habilidosos'],
+      ['calma', 'coracao-calmo'],
+      ['rotina', 'rotina-legal'],
+    ]
+
+    for (const [worldId, badgeId] of pairs) {
+      const progress = completeActivity(createDefaultProgress(now), worldId)
+      const ids = getEarnedBadges(progress).map((badge) => badge.id)
+      expect(ids).toContain(badgeId)
+    }
+  })
 })

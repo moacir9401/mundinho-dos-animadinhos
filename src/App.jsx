@@ -16,6 +16,15 @@ import Shapes from './pages/Shapes/Shapes.jsx'
 import Memory from './pages/Memory/Memory.jsx'
 import Drawing from './pages/Drawing/Drawing.jsx'
 import Music from './pages/Music/Music.jsx'
+import Focus from './pages/Focus/Focus.jsx'
+import Patience from './pages/Patience/Patience.jsx'
+import Friendship from './pages/Friendship/Friendship.jsx'
+import Potty from './pages/Potty/Potty.jsx'
+import Body from './pages/Body/Body.jsx'
+import Names from './pages/Names/Names.jsx'
+import FineMotor from './pages/FineMotor/FineMotor.jsx'
+import Calm from './pages/Calm/Calm.jsx'
+import Routine from './pages/Routine/Routine.jsx'
 import Adventures from './pages/Adventures/Adventures.jsx'
 import HideAndSeek from './pages/Adventures/HideAndSeek.jsx'
 import FruitParty from './pages/Adventures/FruitParty.jsx'
@@ -25,6 +34,7 @@ import ShapeRocket from './pages/Adventures/ShapeRocket.jsx'
 import PicnicCount from './pages/Adventures/PicnicCount.jsx'
 import Rewards from './pages/Rewards/Rewards.jsx'
 import Parents from './pages/Parents/Parents.jsx'
+import Academy from './pages/Academy/Academy.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -72,6 +82,15 @@ export default function App() {
             <Route path="/memoria" element={<Memory />} />
             <Route path="/pintura" element={<Drawing />} />
             <Route path="/musica" element={<Music />} />
+            <Route path="/concentracao" element={<Focus />} />
+            <Route path="/paciencia" element={<Patience />} />
+            <Route path="/amizade" element={<Friendship />} />
+            <Route path="/desfralde" element={<Potty />} />
+            <Route path="/corpo" element={<Body />} />
+            <Route path="/nomes" element={<Names />} />
+            <Route path="/dedinhos" element={<FineMotor />} />
+            <Route path="/calma" element={<Calm />} />
+            <Route path="/rotina" element={<Routine />} />
             <Route path="/aventuras" element={<Adventures />} />
             <Route path="/aventuras/esconde-esconde" element={<HideAndSeek />} />
             <Route path="/aventuras/festa-das-frutas" element={<FruitParty />} />
@@ -80,6 +99,7 @@ export default function App() {
             <Route path="/aventuras/foguete-das-formas" element={<ShapeRocket />} />
             <Route path="/aventuras/piquenique-contado" element={<PicnicCount />} />
             <Route path="/recompensas" element={<Rewards />} />
+            <Route path="/academia" element={<Academy />} />
             <Route path="/pais" element={<Parents />} />
             <Route path="/mundos/*" element={<Navigate to="/mundos" replace />} />
             <Route path="*" element={<NotFound />} />

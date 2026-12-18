@@ -17,6 +17,7 @@ import {
 import { appStorage } from '../services/storage/storage.js'
 import { audioService } from '../services/audio/audioService.js'
 import { isPiperVoice } from '../services/audio/piper/constants.js'
+import { completeAcademyLevel, recordAcademyPlay } from '../services/progress/academyProgress.js'
 import { createId } from '../utils/format.js'
 import { PORTABLE } from './buildMode.js'
 
@@ -100,6 +101,18 @@ export function AppProvider({ children }) {
     setProgress((previous) => discoverAnimal(previous, animalId))
   }, [])
 
+  const startAcademy = useCallback((gameId, level) => {
+    setProgress((previous) => recordAcademyPlay(previous, gameId, level))
+  }, [])
+
+  const finishAcademy = useCallback(
+    (gameId, level, bonus = 3) => {
+      setProgress((previous) => addStars(completeAcademyLevel(previous, gameId, level), bonus))
+      announceStars(bonus)
+    },
+    [announceStars],
+  )
+
   const finishAdventure = useCallback(
     (adventureId, bonus = 3) => {
       setProgress((previous) =>
@@ -158,6 +171,8 @@ export function AppProvider({ children }) {
       startWorld,
       finishWorld,
       recordAnimal,
+      startAcademy,
+      finishAcademy,
       finishAdventure,
       saveDrawing,
       deleteDrawing,
@@ -175,6 +190,8 @@ export function AppProvider({ children }) {
       startWorld,
       finishWorld,
       recordAnimal,
+      startAcademy,
+      finishAcademy,
       finishAdventure,
       saveDrawing,
       deleteDrawing,

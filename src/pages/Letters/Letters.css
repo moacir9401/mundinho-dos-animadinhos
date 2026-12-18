@@ -118,12 +118,16 @@
   color: var(--ink);
   text-shadow: 0 5px 0 color-mix(in srgb, var(--letter-accent) 45%, white);
   letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 .letter-card__lower {
   font-size: clamp(2.8rem, 9vw, 4.4rem);
   font-weight: 800;
   color: color-mix(in srgb, var(--letter-accent) 68%, #40325c);
+  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 .letter-card__word {
@@ -148,6 +152,8 @@
   font-size: clamp(0.92rem, 2.6vw, 1.2rem);
   font-weight: 800;
   color: var(--ink);
+  text-transform: uppercase;
+  font-family: var(--font-display);
   white-space: nowrap;
 }
 
@@ -227,6 +233,8 @@
   line-height: 1;
   font-weight: 800;
   color: color-mix(in srgb, var(--clue-color) 70%, #40325c);
+  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 .letter-clue__word {
@@ -252,6 +260,8 @@
   line-height: 0.9;
   color: color-mix(in srgb, var(--letter-color) 72%, #40325c);
   text-shadow: 0 4px 0 color-mix(in srgb, var(--letter-color) 25%, white);
+  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 @media (max-width: 480px) {

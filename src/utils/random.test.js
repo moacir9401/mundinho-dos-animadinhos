@@ -47,4 +47,11 @@ describe('numberOptions', () => {
     expect(options).toContain(0)
     expect(new Set(options).size).toBe(3)
   })
+
+  it('respeita o mínimo pedido nas opções', () => {
+    const options = numberOptions(2, fixed(0), 3, 1)
+    expect(options).toContain(2)
+    expect(new Set(options).size).toBe(3)
+    expect(options.every((number) => number >= 1 && number <= 10)).toBe(true)
+  })
 })

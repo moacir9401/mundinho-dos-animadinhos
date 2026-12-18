@@ -112,6 +112,7 @@ describe('piquenique contado', () => {
       expect(round.options).toHaveLength(3)
       expect(new Set(round.options).size).toBe(3)
       expect(round.options).toContain(round.count)
+      expect(round.options.every((value) => value >= 1 && value <= 10)).toBe(true)
     }
   })
 })

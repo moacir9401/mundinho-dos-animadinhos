@@ -23,6 +23,12 @@ export default function Worlds() {
     navigate(world.route)
   }
 
+  const openAcademy = () => {
+    audioService.playSfx('pop')
+    audioService.speak('Academia dos Animadinhos! Dez jogos para aprender brincando.')
+    navigate('/academia')
+  }
+
   return (
     <div className="worlds-page screen">
       <div className="worlds-deco" aria-hidden="true">
@@ -72,6 +78,30 @@ export default function Worlds() {
             </span>
           </button>
         ) : null}
+
+        <button
+          type="button"
+          className="adventure-banner academy-banner"
+          style={{
+            '--world-color': '#7c5cff',
+            '--world-dark': '#472a9e',
+            '--world-light': '#efeaff',
+          }}
+          onClick={openAcademy}
+        >
+          <span className="adventure-banner__art" aria-hidden="true">
+            <span className="adventure-banner__map">🎓</span>
+          </span>
+          <span className="adventure-banner__text">
+            <span className="adventure-banner__tag">Novidade</span>
+            <strong>Academia dos Animadinhos</strong>
+            <small>10 jogos para aprender brincando, com 3 níveis cada.</small>
+          </span>
+          <span className="adventure-banner__go">
+            <span>Entrar</span>
+            <ArrowRight size={22} strokeWidth={2.8} aria-hidden="true" />
+          </span>
+        </button>
 
         <div className="worlds-title-row">
           <h2>Mais mundinhos</h2>

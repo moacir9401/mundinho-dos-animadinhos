@@ -144,6 +144,25 @@ export default function Home() {
           )}
         </div>
 
+        <button
+          type="button"
+          className="home__academy"
+          onClick={() => {
+            audioService.playSfx('pop')
+            audioService.speak('Academia dos Animadinhos! Dez jogos para aprender brincando.')
+            navigate('/academia')
+          }}
+        >
+          <span className="home__academy-icon" aria-hidden="true">
+            🎓
+          </span>
+          <span className="home__academy-text">
+            <strong>Academia dos Animadinhos</strong>
+            <small>10 jogos · 3 níveis</small>
+          </span>
+          <ArrowRight size={21} strokeWidth={2.8} aria-hidden="true" />
+        </button>
+
         <div className="home__quick">
           {quickWorlds.map((world) => (
             <button

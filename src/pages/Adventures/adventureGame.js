@@ -205,7 +205,7 @@ export function buildPicnicRounds(random = Math.random) {
       set,
       count,
       items: Array.from({ length: count }, (_, itemIndex) => itemIndex),
-      options: numberOptions(count, random),
+      options: numberOptions(count, random, 3, 1),
       prompt: set.question,
     }
   })

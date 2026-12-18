@@ -1,19 +1,24 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
+  BarChart3,
   Check,
   ChevronDown,
   Clock3,
   Database,
   Gauge,
+  GraduationCap,
+  Heart,
   Images,
   Info,
+  Layers,
   LogOut,
   Mic,
   Music,
   PawPrint,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Star,
   Timer,
   Trash2,
@@ -33,6 +38,7 @@ import {
   isPiperVoice,
 } from '../../services/audio/piper/constants.js'
 import { SESSION_LIMITS, VOICE_RATES } from '../../services/progress/progressService.js'
+import { academyStats } from '../../services/progress/academyProgress.js'
 import { usePiperVoice } from '../../hooks/usePiperVoice.js'
 import { useVoices } from '../../hooks/useVoices.js'
 import { PORTABLE } from '../../app/buildMode.js'
@@ -55,6 +61,23 @@ const VOICE_LABELS = {
   0.8: 'Devagar',
   1: 'Normal',
   1.15: 'Rapidinha',
+}
+
+function formatLocalDate(timestamp) {
+  if (!Number.isFinite(timestamp)) return ''
+  try {
+    return new Date(timestamp).toLocaleDateString('pt-BR')
+  } catch {
+    return ''
+  }
+}
+
+function academyLevelCaption(game) {
+  if (!game.plays) return 'Ainda não explorado'
+  const levels = [...game.levelsCompleted].sort((a, b) => a - b)
+  const playsLabel = `${game.plays} ${game.plays === 1 ? 'brincadeira' : 'brincadeiras'}`
+  if (!levels.length) return `${playsLabel} · explorando o nível 1`
+  return `${playsLabel} · ${levels.length === 1 ? 'nível' : 'níveis'} ${levels.join(', ')}`
 }
 
 function SettingSwitch({ icon: Icon, title, description, checked, onChange, disabled = false }) {
@@ -140,6 +163,11 @@ export default function Parents() {
   const googleVoices = voices.filter(isGoogleFemaleVoice)
   const otherVoices = voices.filter((voice) => !isGoogleFemaleVoice(voice))
   const animalsKnown = ANIMALS.filter((animal) => progress.animalsDiscovered.includes(animal.id)).length
+  const academy = academyStats(progress)
+  const academyFavorites = [...academy.played]
+    .sort((a, b) => b.plays - a.plays || (b.lastPlayedAt ?? 0) - (a.lastPlayedAt ?? 0))
+    .slice(0, 3)
+  const academyLastPlayed = formatLocalDate(progress.academy?.lastPlayedAt)
   const voiceNote = PORTABLE
     ? 'Versão portátil: narração com as vozes do aparelho.'
     : !narrationSupported
@@ -287,6 +315,167 @@ export default function Parents() {
               <span>conquistas</span>
             </div>
           </div>
+
+          <section className="parents-section parents-academy" aria-labelledby="parents-academy-title">
+            <div className="parents-section__head">
+              <h2 id="parents-academy-title">
+                <GraduationCap size={21} strokeWidth={2.4} aria-hidden="true" />
+                Academia dos Animadinhos
+              </h2>
+              <span className="parents-section__hint">Dados só neste aparelho</span>
+            </div>
+
+            <p className="parents-section__text">
+              Registro das brincadeiras da Academia, sem notas, diagnósticos ou comparações. Serve
+              para acompanhar o que já foi explorado e as habilidades presentes em cada jogo.
+            </p>
+
+            <div className="parents-academy__summary" aria-label="Resumo da Academia">
+              <div className="parents-academy__stat">
+                <strong>
+                  {academy.gamesPlayed}
+                  <span>/10</span>
+                </strong>
+                <small>jogos explorados</small>
+              </div>
+              <div className="parents-academy__stat">
+                <strong>
+                  {academy.levelsCompleted}
+                  <span>/30</span>
+                </strong>
+                <small>níveis concluídos</small>
+              </div>
+              <div className="parents-academy__stat">
+                <strong>{academy.totalPlays}</strong>
+                <small>brincadeiras</small>
+              </div>
+              <div className="parents-academy__stat">
+                <strong>{academy.recentPlays}</strong>
+                <small>últimos 7 dias</small>
+              </div>
+            </div>
+
+            <div className="parents-academy__block">
+              <h3>
+                <BarChart3 size={17} strokeWidth={2.4} aria-hidden="true" />
+                Evolução por atividade
+              </h3>
+              <ul className="parents-academy__games">
+                {academy.games.map((game) => (
+                  <li key={game.id} className={game.plays ? 'is-explored' : ''}>
+                    <span className="parents-academy__game-emoji" aria-hidden="true">
+                      {game.emoji}
+                    </span>
+                    <span className="parents-academy__game-info">
+                      <strong>{game.title}</strong>
+                      <small>{academyLevelCaption(game)}</small>
+                    </span>
+                    <span
+                      className="parents-academy__stars"
+                      aria-label={`${game.levelsCompleted.length} de 3 níveis concluídos`}
+                    >
+                      {[1, 2, 3].map((level) => (
+                        <span
+                          key={level}
+                          className={game.levelsCompleted.includes(level) ? 'is-on' : ''}
+                          aria-hidden="true"
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="parents-academy__grid">
+              <div className="parents-academy__block">
+                <h3>
+                  <Heart size={17} strokeWidth={2.4} aria-hidden="true" />
+                  Atividades preferidas
+                </h3>
+                {academyFavorites.length ? (
+                  <ul className="parents-academy__favorites">
+                    {academyFavorites.map((game) => (
+                      <li key={game.id}>
+                        <span aria-hidden="true">{game.emoji}</span>
+                        <strong>{game.title}</strong>
+                        <small>
+                          {game.plays} {game.plays === 1 ? 'vez' : 'vezes'}
+                        </small>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="parents-academy__empty">
+                    As preferidas aparecem aqui conforme a criança explora os jogos.
+                  </p>
+                )}
+              </div>
+
+              <div className="parents-academy__block">
+                <h3>
+                  <Sparkles size={17} strokeWidth={2.4} aria-hidden="true" />
+                  Habilidades trabalhadas
+                </h3>
+                {academy.skills.length ? (
+                  <div className="parents-academy__skills">
+                    {academy.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="parents-academy__empty">
+                    As habilidades aparecem conforme a criança explora os jogos.
+                  </p>
+                )}
+              </div>
+
+              <div className="parents-academy__block">
+                <h3>
+                  <Clock3 size={17} strokeWidth={2.4} aria-hidden="true" />
+                  Frequência
+                </h3>
+                <dl className="parents-academy__freq">
+                  <div>
+                    <dt>Últimos 7 dias</dt>
+                    <dd>{academy.recentPlays}</dd>
+                  </div>
+                  <div>
+                    <dt>Total de brincadeiras</dt>
+                    <dd>{academy.totalPlays}</dd>
+                  </div>
+                  <div>
+                    <dt>Última visita</dt>
+                    <dd>{academyLastPlayed || 'Ainda não visitou'}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="parents-academy__block">
+                <h3>
+                  <Layers size={17} strokeWidth={2.4} aria-hidden="true" />
+                  Turmas e níveis explorados
+                </h3>
+                <ul className="parents-academy__categories">
+                  {academy.categories.map((category) => (
+                    <li key={category.id}>
+                      <span aria-hidden="true">{category.emoji}</span>
+                      <span>
+                        <strong>{category.title}</strong>
+                        <small>
+                          {category.explored} de {category.total}{' '}
+                          {category.total === 1 ? 'jogo explorado' : 'jogos explorados'} ·{' '}
+                          {category.plays} {category.plays === 1 ? 'brincadeira' : 'brincadeiras'}
+                        </small>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
 
           <section className="parents-section" aria-labelledby="parents-settings-title">
             <div className="parents-section__head">

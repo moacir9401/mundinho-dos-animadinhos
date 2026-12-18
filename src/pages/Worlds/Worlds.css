@@ -259,6 +259,10 @@
   box-shadow: 0 4px 0 rgba(100, 0, 30, 0.18);
 }
 
+.academy-banner {
+  box-shadow: 0 8px 0 rgba(71, 42, 158, 0.28), 0 18px 34px rgba(71, 42, 158, 0.2);
+}
+
 /* Lista de mundos */
 
 .worlds-title-row {

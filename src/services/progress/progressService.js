@@ -4,6 +4,8 @@
  */
 import { getWorld, WORLDS } from '../../data/worlds.js'
 import { ADVENTURES } from '../../data/adventures.js'
+import { ACADEMY_GAMES } from '../../data/academy.js'
+import { createDefaultAcademy, sanitizeAcademy } from './academyProgress.js'
 
 export const STORAGE_KEY = 'mundinho-dos-animadinhos:progress'
 export const SCHEMA_VERSION = 1
@@ -111,6 +113,7 @@ export function createDefaultProgress(now = Date.now()) {
     animalsDiscovered: [],
     adventuresCompleted: [],
     drawings: [],
+    academy: createDefaultAcademy(),
     lastActivity: null,
     settings: sanitizeSettings(null),
     createdAt: now,
@@ -138,6 +141,7 @@ export function normalizeProgress(raw, now = Date.now()) {
     animalsDiscovered: uniqueStrings(raw.animalsDiscovered),
     adventuresCompleted: uniqueStrings(raw.adventuresCompleted, ADVENTURES.map((item) => item.id)),
     drawings: sanitizeDrawings(raw.drawings),
+    academy: sanitizeAcademy(raw.academy),
     lastActivity: sanitizeLastActivity(raw.lastActivity),
     settings: sanitizeSettings(raw.settings),
     createdAt: Number.isFinite(raw.createdAt) ? raw.createdAt : now,
@@ -324,6 +328,101 @@ export const BADGES = [
     description: 'Completou uma brincadeira de leitura',
     emoji: '📖',
     test: (progress) => progress.activities.leitura?.completed === true,
+  },
+  {
+    id: 'super-concentrado',
+    title: 'Super concentrado',
+    description: 'Completou o Mundo da Concentração',
+    emoji: '🎯',
+    test: (progress) => progress.activities.concentracao?.completed === true,
+  },
+  {
+    id: 'calma-e-paciencia',
+    title: 'Calma e paciência',
+    description: 'Completou o Mundo da Paciência',
+    emoji: '🐢',
+    test: (progress) => progress.activities.paciencia?.completed === true,
+  },
+  {
+    id: 'amigo-gentil',
+    title: 'Amigo gentil',
+    description: 'Completou o Mundo da Amizade',
+    emoji: '🤝',
+    test: (progress) => progress.activities.amizade?.completed === true,
+  },
+  {
+    id: 'heroi-do-penico',
+    title: 'Herói do penico',
+    description: 'Completou o Mundo do Desfralde',
+    emoji: '🚽',
+    test: (progress) => progress.activities.desfralde?.completed === true,
+  },
+  {
+    id: 'corpo-esperto',
+    title: 'Corpo esperto',
+    description: 'Completou o Mundo do Corpo',
+    emoji: '🧒',
+    test: (progress) => progress.activities.corpo?.completed === true,
+  },
+  {
+    id: 'mestre-dos-nomes',
+    title: 'Mestre dos nomes',
+    description: 'Completou o Mundo dos Nomes',
+    emoji: '📛',
+    test: (progress) => progress.activities.nomes?.completed === true,
+  },
+  {
+    id: 'dedinhos-habilidosos',
+    title: 'Dedinhos habilidosos',
+    description: 'Completou o Mundo dos Dedinhos',
+    emoji: '🤏',
+    test: (progress) => progress.activities.dedinhos?.completed === true,
+  },
+  {
+    id: 'coracao-calmo',
+    title: 'Coração calmo',
+    description: 'Completou o Mundo da Calma',
+    emoji: '🌈',
+    test: (progress) => progress.activities.calma?.completed === true,
+  },
+  {
+    id: 'rotina-legal',
+    title: 'Rotina legal',
+    description: 'Completou o Mundo da Rotina',
+    emoji: '⏰',
+    test: (progress) => progress.activities.rotina?.completed === true,
+  },
+  {
+    id: 'explorador-da-academia',
+    title: 'Explorador da Academia',
+    description: 'Brincou em 3 jogos da Academia',
+    emoji: '🎓',
+    test: (progress) =>
+      Object.values(progress.academy?.games ?? {}).filter((game) => game.plays > 0).length >= 3,
+  },
+  {
+    id: 'amigo-da-academia',
+    title: 'Amigo da Academia',
+    description: 'Completou 5 jogos da Academia',
+    emoji: '🎈',
+    test: (progress) =>
+      Object.values(progress.academy?.games ?? {}).filter((game) => game.completions > 0).length >= 5,
+  },
+  {
+    id: 'mestre-da-academia',
+    title: 'Mestre da Academia',
+    description: 'Completou todos os 10 jogos',
+    emoji: '🎓',
+    test: (progress) =>
+      ACADEMY_GAMES.every((game) => (progress.academy?.games?.[game.id]?.completions ?? 0) > 0),
+  },
+  {
+    id: 'figurinhas-da-academia',
+    title: 'Coleção de figurinhas',
+    description: 'Ganhou 3 figurinhas dos Animadinhos',
+    emoji: '🖼️',
+    test: (progress) =>
+      Object.values(progress.academy?.games ?? {}).filter((game) => game.completions > 0).length >= 3,
   },
   {
     id: 'explorador',
